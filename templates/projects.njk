@@ -1,7 +1,7 @@
 {% extends 'layout.njk' %}
 {% block content %}
 <div class="page-heading"><h1>Projects &amp; practical work</h1><p>I learn through implementation and experiments: from wireless and ML research to application development, network configuration, and packet analysis.</p></div>
-<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#solvote">SolVote</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipboard-history">macOS app</a></nav>
+<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#solvote">SolVote</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Applied AI</a><a href="#clipboard-history">macOS app</a></nav>
 
 <article class="project-block" id="major-project">
   <h2>GNN-DQN Handover Optimization &amp; Load Balancing</h2>
@@ -21,7 +21,7 @@
   <p class="project-meta">Undergraduate minor project · Semester 6 · February–August 2025</p>
   <p>A collaborative electronic-voting and token-distribution prototype covering three stages: voter and candidate registration, Solana-based voting-token issuance, and digital ballot casting.</p>
   <p>The implementation brings together React and TypeScript interfaces, Node.js/Express services, MongoDB data models, and Solana Web3.js. I contributed to the project’s coding and evaluation within the team.</p>
-  <p>RFID and fingerprint authentication were considered as future integrations. This is an academic prototype; production election use would require further security and privacy work.</p>
+  <p>The team prototyped voter identification with Raspberry Pi, RFID cards, an MFRC522 reader, and a fingerprint scanner. My software work included registration and token issuance.</p>
   <div class="inline-links"><a href="https://github.com/Sange-creator/Project-Solvote">Project repository</a></div>
 </article>
 
@@ -47,6 +47,13 @@
     <li><a href="https://github.com/Sange-creator/Computer-Network/tree/main/Assignment%204">DNS simulation &amp; resolution</a><span>Server configuration and inspection of DNS queries and responses.</span></li>
   </ul>
   <div class="inline-links"><a href="https://github.com/Sange-creator/Computer-Network">Networking assignment repository</a></div>
+</article>
+
+<article class="project-block" id="clipper">
+  <h2>Clipper</h2>
+  <p class="project-meta">Applied AI prototype · Python · Video and speech processing</p>
+  <p>I built a pipeline that transcribes footage and ranks candidate clips for review. The repository includes an offline mock mode and automated checks for the processing pipeline and provider fallbacks.</p>
+  <div class="inline-links"><a href="https://github.com/Sange-creator/Clipper">Source and setup</a></div>
 </article>
 
 <article class="project-block" id="clipboard-history">

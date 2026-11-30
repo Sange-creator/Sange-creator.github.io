@@ -30,6 +30,14 @@ for (const family of ['source-serif-4', 'source-sans-3']) {
   await cp(join(root, 'node_modules/@fontsource', family, 'LICENSE'), join(fontDir, family + '-LICENSE.txt'));
 }
 const env = nunjucks.configure(join(root, 'templates'), { autoescape: true, throwOnUndefined: true });
+const citation = `@unpublished{tamang2026handover,
+  author = {Tamang, Saange and Kandel, Sulav},
+  title = {${profile.paperTitle}},
+  year = {2026},
+  note = {${profile.paperCitationNote}},
+  url = {${profile.url}/assets/documents/handover-study.pdf}
+}
+`;
 const pages = [
   { template: 'home.njk', file: 'index.html', path: '/', title: 'Saange Tamang | Wireless Communications & AI/ML', nav: 'home', description: 'Saange Tamang, Nepal Engineering Council licensed Electronics, Communication and Information Engineer exploring research in wireless communications and AI/ML.' },
   { template: 'research.njk', file: 'research/index.html', path: '/research/', title: 'Research | Saange Tamang', nav: 'research', description: 'Graph attention and Double DQN for cellular handover: methods, paired simulation evaluation, findings, and limitations.' },
@@ -40,13 +48,13 @@ const pages = [
 for (const page of pages) {
   const target = join(dist, page.file);
   await mkdir(resolve(target, '..'), { recursive: true });
-  await writeFile(target, env.render(page.template, { profile, page, sizes }));
+  await writeFile(target, env.render(page.template, { profile, page, sizes, citation }));
 }
 await writeFile(join(dist, '.nojekyll'), '');
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + profile.url + '/sitemap.xml\n');
 const urls = pages.filter(p => p.nav).map(p => '  <url><loc>' + profile.url + p.path + '</loc></url>').join('\n');
 await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n');
-await writeFile(join(dist, 'assets/documents/handover-study.bib'), '@unpublished{tamang2026handover,\n  author = {Tamang, Saange and Kandel, Sulav},\n  title = {' + profile.paperTitle + '},\n  year = {2026},\n  note = {Accepted for presentation at the 19th IOE Graduate Conference; proceedings citation pending},\n  url = {' + profile.code + '}\n}\n');
+await writeFile(join(dist, 'assets/documents/handover-study.bib'), citation);
 const socialSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#fcfbf8"/><rect x="84" y="84" width="5" height="72" fill="#4f685a"/><text x="118" y="132" font-family="Arial,sans-serif" font-size="23" letter-spacing="3" fill="#4f685a">LICENSED ENGINEER · TRIBHUVAN UNIVERSITY</text><text x="84" y="280" font-family="Georgia,serif" font-size="78" fill="#26312c">Saange Tamang</text><text x="84" y="366" font-family="Arial,sans-serif" font-size="31" fill="#4f685a">Electronics, Communication &amp; Information Engineering</text><path d="M84 442H1116" stroke="#e1e2da"/><text x="84" y="512" font-family="Arial,sans-serif" font-size="26" fill="#66716a">Wireless communications · Radio access networks · AI/ML</text></svg>';
 await sharp(Buffer.from(socialSvg)).png().toFile(join(dist, 'assets/images/social-preview.png'));
 console.log('Built ' + pages.length + ' static pages, optimized figures, local fonts, sitemap, and citation.');

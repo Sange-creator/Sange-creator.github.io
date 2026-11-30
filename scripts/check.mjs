@@ -50,7 +50,13 @@ assert(home.toLowerCase().includes('wireless communications') && home.includes('
 assert(home.toLowerCase().includes('deep learning') && home.toLowerCase().includes('neural networks') && home.toLowerCase().includes('graph neural networks'), 'Missing AI/ML research interests');
 assert(home.includes('class="social-link"') && home.includes('linkedin.com/in/saange-tamang') && home.includes('github.com/Sange-creator'), 'Missing icon-led social links');
 assert(home.includes('semesters 7–8') && home.includes('Semester 6'), 'Missing corrected project history');
-assert(home.includes('Accepted for presentation'), 'Missing research status');
+const research = html.get(join(root, 'research/index.html'));
+const bib = await readFile(join(root, 'assets/documents/handover-study.bib'), 'utf8');
+for (const artifact of [home, research, bib]) {
+  assert(artifact.includes('Accepted and presented'), 'Missing current research status');
+  assert(artifact.includes('Graph Attention and Double DQN for Vehicular Cellular Handover in a Matched Simulation Study'), 'Missing final paper title');
+}
+assert(home.includes('researchgate.net/profile/Saange-Tamang'), 'Missing ResearchGate profile');
 assert(home.includes('First Division') && !home.includes('top of faculty'), 'Unexpected academic claim');
 for (const text of ['Kathmandu Model College', 'Secondary Education Examination (SEE)', 'GPA 3.9', '2018', '2019–2021', 'Paschimanchal Campus']) {
   assert(home.includes(text), 'Missing education detail: ' + text);
