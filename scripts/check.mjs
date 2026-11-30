@@ -57,7 +57,7 @@ for (const artifact of [home, research, bib]) {
   assert(artifact.includes('Graph Attention and Double DQN for Vehicular Cellular Handover in a Matched Simulation Study'), 'Missing final paper title');
 }
 assert(home.includes('researchgate.net/profile/Saange-Tamang'), 'Missing ResearchGate profile');
-assert(home.includes('First Division') && !home.includes('top of faculty'), 'Unexpected academic claim');
+assert(home.includes('79.02%') && !home.includes('First Division') && !home.includes('top of faculty'), 'Unexpected academic claim');
 for (const text of ['Kathmandu Model College', 'Secondary Education Examination (SEE)', 'GPA 3.9', '2018', '2019–2021', 'Paschimanchal Campus']) {
   assert(home.includes(text), 'Missing education detail: ' + text);
 }

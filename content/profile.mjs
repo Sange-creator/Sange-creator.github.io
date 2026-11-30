@@ -13,14 +13,14 @@ export const profile = {
   paperCitationNote: 'Accepted and presented at the 19th IOE Graduate Conference. Proceedings citation pending.',
   updated: 'December 2026',
   education: [
-    { heading: 'Paschimanchal Campus · Institute of Engineering', qualification: 'B.E. in Electronics, Communication and Information Engineering', institutionNote: 'Tribhuvan University · Pokhara, Nepal', period: '2022–2026', result: '79.02% · First Division' },
+    { heading: 'Paschimanchal Campus · Institute of Engineering', qualification: 'B.E. in Electronics, Communication and Information Engineering', institutionNote: 'Tribhuvan University · Pokhara, Nepal', period: '2022–2026', result: '79.02%' },
     { heading: 'Kathmandu Model College', qualification: 'Higher Secondary Education (+2)', institutionNote: '', period: '2019–2021', result: '' },
     { heading: 'Secondary Education Examination (SEE)', qualification: '', institutionNote: '', period: '2018', result: 'GPA 3.9' }
   ],
   educationTimeline: [
     { period: '2018', heading: 'Secondary Education Examination (SEE)', institution: '', result: 'GPA 3.9' },
     { period: '2019–2021', heading: 'Higher Secondary Education (+2)', institution: 'Kathmandu Model College', result: '' },
-    { period: '2022–2026', heading: 'B.E. in Electronics, Communication and Information Engineering', institution: 'Paschimanchal Campus · Institute of Engineering · Tribhuvan University', result: '79.02% · First Division' }
+    { period: '2022–2026', heading: 'B.E. in Electronics, Communication and Information Engineering', institution: 'Paschimanchal Campus · Institute of Engineering · Tribhuvan University', result: '79.02%' }
   ],
   courses: [
     { title: 'Neural Networks and Deep Learning', issuer: 'DeepLearning.AI', date: 'November 2026', url: 'https://www.coursera.org/account/accomplishments/verify/YAOZKS2R1VHY', group: 'Machine learning' },
