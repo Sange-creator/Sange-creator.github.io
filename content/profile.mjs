@@ -14,12 +14,12 @@ export const profile = {
   updated: 'December 2026',
   education: [
     { heading: 'Paschimanchal Campus · Institute of Engineering', qualification: 'B.E. in Electronics, Communication and Information Engineering', institutionNote: 'Tribhuvan University · Pokhara, Nepal', period: '2022–2026', result: '79.02%' },
-    { heading: 'Kathmandu Model College', qualification: 'Higher Secondary Education (+2)', institutionNote: '', period: '2019–2021', result: '' },
+    { heading: 'Kathmandu Model College', qualification: 'Higher Secondary Education (+2)', institutionNote: '', period: '2019–2021', result: 'GPA 3.53' },
     { heading: 'Secondary Education Examination (SEE)', qualification: '', institutionNote: '', period: '2018', result: 'GPA 3.9' }
   ],
   educationTimeline: [
     { period: '2018', heading: 'Secondary Education Examination (SEE)', institution: '', result: 'GPA 3.9' },
-    { period: '2019–2021', heading: 'Higher Secondary Education (+2)', institution: 'Kathmandu Model College', result: '' },
+    { period: '2019–2021', heading: 'Higher Secondary Education (+2)', institution: 'Kathmandu Model College', result: 'GPA 3.53' },
     { period: '2022–2026', heading: 'B.E. in Electronics, Communication and Information Engineering', institution: 'Paschimanchal Campus · Institute of Engineering · Tribhuvan University', result: '79.02%' }
   ],
   courses: [
