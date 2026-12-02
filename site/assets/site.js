@@ -25,3 +25,18 @@ if (revealTargets.length && !motionQuery.matches && 'IntersectionObserver' in wi
   }, { threshold: 0.01, rootMargin: '0px' });
   revealTargets.forEach(target => revealObserver.observe(target));
 }
+
+const cvPageImage = document.querySelector('#cv-page-image');
+if (cvPageImage) {
+  document.querySelector('.cv-page-controls').hidden = false;
+  const pageDescriptions = ['education, conference paper, research experience, Nepal Telecom internship and major project', 'selected engineering projects, coursework, technical skills and certificates'];
+  document.querySelectorAll('[data-cv-page]').forEach(button => {
+    button.addEventListener('click', () => {
+      const page = Number(button.dataset.cvPage);
+      cvPageImage.src = `/assets/images/cv-page-${page}.webp`;
+      cvPageImage.alt = `CV page ${page}: ${pageDescriptions[page - 1]}`;
+      document.querySelectorAll('[data-cv-page]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelector('[data-cv-status]').textContent = page === 1 ? 'Research & experience' : 'Projects, skills & certificates';
+    });
+  });
+}

@@ -40,7 +40,7 @@ for (const filename of ['Saange_Tamang_Academic_CV.pdf', 'handover-study.pdf']) 
 }
 assert(!files.some(f => /transcript|TRIBHUVAN UNIVERSITY|\.env|credential|token\.json/i.test(f)), 'Private source file in public output');
 const cv = html.get(join(root, 'cv/index.html'));
-assert((cv.match(/class="cv-pdf-viewer"/g) || []).length === 1 && cv.includes('download="Saange_Tamang_Academic_CV.pdf"'), 'Expected one current CV preview and download');
+assert(cv.includes('id="cv-page-image"') && cv.includes('data-cv-page="2"') && !cv.includes('<iframe') && cv.includes('download="Saange_Tamang_Academic_CV.pdf"'), 'Expected fitted CV preview, page controls and download');
 assert(!files.some(f => f.endsWith('Saange_Tamang_Research_CV.pdf')), 'Older CV should not be published');
 const home = html.get(join(root, 'index.html'));
 assert(home.includes('Wireless communications') && home.toLowerCase().includes('machine learning'), 'Missing balanced interests');

@@ -7,7 +7,7 @@
     <p class="profile-credential">{{ profile.license }}</p>
     <div class="intro-copy">
       <p>My primary research interests are wireless communications and machine learning, particularly 5G/6G systems, radio access networks, mobility management, and resource allocation. I’m interested in learning-based network optimization, energy-efficient communications, and reliable decision-making under changing network conditions.</p>
-      <p>My current research combines graph neural networks and reinforcement learning for cellular handover. I led the implementation and evaluation of a graph-based controller, studying the tradeoffs between throughput and handover behavior across mobility scenarios.</p>
+      <p>My current research combines graph neural networks and reinforcement learning for cellular handover. I built the simulator, trained the controller, and ran a matched evaluation across Kathmandu and Pokhara scenarios. My wider interests include spatiotemporal modeling and efficient ML systems for transportation and cyber-physical systems.</p>
       <p>Beyond communications, I’m interested in applying machine learning to engineering problems, including semiconductor design and intelligent hardware. I’m seeking research assistant opportunities and funded graduate study beginning Fall 2027, where I can contribute to research while developing new methods and domain expertise.</p>
     </div>
     <div class="intro-actions" role="group" aria-label="Contact and CV">
@@ -47,7 +47,7 @@
   <article class="section-body">
     <h3 class="publication-title"><a href="/research/">{{ profile.paperTitle }}</a></h3>
     <p class="status">Saange Tamang (first author), Sulav Kandel (co-author) · {{ profile.paperStatus }}</p>
-    <p>Our paired simulation study found that three learned policies improved aggregate throughput and reduced handovers against the configured A3-style baseline. Short cell stays became more common.</p>
+    <p>In Kathmandu simulations, three frozen policies achieved 8.86–9.99% higher aggregate throughput and 36.1–53.0% fewer handovers per hour than the configured A3-style baseline. Post-handover stays under five seconds became more common. Proceedings citation pending.</p>
     <div class="inline-links">
       <a href="/research/#contribution-heading">My contribution</a>
       <a href="/research/#findings-heading">Results and tradeoffs</a>
@@ -89,8 +89,8 @@
     <article class="entry">
       <div class="date-line"><h3>Nepal Telecom (NTC)</h3><span class="date">12 Jan – 27 Mar 2026</span></div>
       <p class="meta">Engineering Intern · Pokhara, Nepal</p>
-      <p>I joined a vehicle-based cellular drive test and observed how engineers recorded network measurements along the route. I also visited a cell site during maintenance and examined routers and other equipment in the server room.</p>
-      <p>I modeled a hybrid mesh in Cisco Packet Tracer and attended sessions with senior engineers on cell-site connectivity, DNS, NAT, VPNs, and international upstream links.</p>
+      <p>I conducted a round-trip LTE drive test between Lakeside and Lamachour, tracking signal strength and cell transitions, and inspected radio access network equipment during site visits.</p>
+      <p>I modeled a hybrid mesh in Cisco Packet Tracer, examined routing, DNS, NAT and VPNs, and reviewed optical fiber and FTTH infrastructure alongside NOC performance and fault-investigation workflows.</p>
       <p>During the internship, I learned how festival traffic can exceed the capacity of fixed cell sites and how Nepal Telecom uses vehicle-mounted base stations to add temporary capacity. That example helped motivate the load-balancing work in <a href="/projects/#major-project">our LTE capstone</a>.</p>
     </article>
   </div>
