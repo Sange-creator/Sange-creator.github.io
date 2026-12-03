@@ -105,7 +105,7 @@
       <div>
       <h3><a href="/projects/#major-project">GNN-DQN Handover Optimization &amp; Load Balancing</a></h3>
       <p class="meta">One year, semesters 7–8 · Four-person team · Project II: 97/100</p>
-      <p>We combined graph-based reinforcement learning with a speed- and cell-load gate that switches between learned handover control and a rule-based fallback. The year-long LTE simulation project explored both mobility and load balancing and led to our focused conference study.</p>
+      <p>How can an LTE network keep moving users connected without unnecessary handovers or overloaded cells? Our year-long project combined graph-based reinforcement learning with a speed- and cell-load gate that selects learned control or a rule-based fallback. I contributed to implementation, evaluation and analysis; the simulation work developed into our accepted conference study.</p>
       </div>
     </article>
     <article class="entry project-index-entry">
@@ -166,12 +166,21 @@
   </div>
 </section>
 
+<section class="home-section" aria-labelledby="coursework-heading">
+  <div class="section-heading"><h2 id="coursework-heading">Selected coursework</h2><p>Hardware, machine learning &amp; networked systems</p></div>
+  <dl class="research-skill-list">
+    <div><dt>Hardware &amp; VLSI foundations</dt><dd>Computer Organization &amp; Architecture (COA), Microprocessor, Digital Logic, Electronic Devices &amp; Circuits, Advanced Electronics, and Embedded System.</dd></div>
+    <div><dt>ML &amp; mathematical methods</dt><dd>Discrete Structure (95/100), Data Mining (81/100), Applied Mathematics (81/100), Probability &amp; Statistics, and Data Structure &amp; Algorithm.</dd></div>
+    <div><dt>Systems &amp; communications</dt><dd>Object Oriented Software Engineering (89/100), Computer Network (86/100), Operating Systems (84/100), Database Management Systems, Wireless Communication, and Control System.</dd></div>
+  </dl>
+</section>
+
 <section class="home-section" aria-labelledby="courses-heading">
   <div class="section-heading"><h2 id="courses-heading">Continuing to learn</h2><p>Alongside projects and research</p></div>
   <div class="section-body">
     <ul class="course-list course-list-home">
       {% for course in profile.courses %}
-      <li><a href="{{ course.url }}">{{ course.title }}</a><span class="meta">{{ course.issuer }}{% if 'coursera.org' in course.url %} · Coursera{% endif %} · {{ course.date }}</span></li>
+      <li><a href="{{ course.url }}">{{ course.title }}</a><span class="meta">{{ course.issuer }}{% if 'coursera.org' in course.url and course.issuer != 'Coursera' %} · Coursera{% endif %} · {{ course.date }}</span></li>
       {% endfor %}
     </ul>
   </div>

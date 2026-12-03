@@ -6,13 +6,14 @@
 <article class="project-block" id="major-project">
   <h2>GNN-DQN Handover Optimization &amp; Load Balancing</h2>
   <p class="project-meta">Undergraduate major project · One year, semesters 7–8 · 2025–2026</p>
-  <p>My <a href="/#experience">Nepal Telecom internship</a> helped motivate this project. Engineers explained how vehicle-mounted base stations add temporary capacity during festival traffic surges. It gave our team a practical reason to study how LTE networks distribute demand across cells.</p>
-  <p>We investigated how an LTE network can choose a serving cell while accounting for both user mobility and cell load. The project combined graph-based reinforcement learning with a speed- and cell-load gate that selected between learned handover control and a rule-based fallback. This connected the learning model to practical control decisions rather than treating it as a standalone predictor.</p>
-  <p>This was a four-person team project, supervised by Asst. Prof. Hom Nath Tiwari. I contributed to coding, evaluation, validation, and analysis as part of the team. The work evaluated handover and load balancing in simulation; Project II received 97/100.</p>
+  <p><strong>The problem:</strong> a moving user needs a reliable serving cell, but switching too often adds disruption and choosing by signal alone can overlook cell load. My <a href="/#experience">Nepal Telecom internship</a> helped motivate this project. Engineers explained how vehicle-mounted base stations add temporary capacity during festival traffic surges. It gave our team a practical reason to study how LTE networks distribute demand across cells.</p>
+  <p>We investigated how an LTE network can choose a serving cell while accounting for both user mobility and cell load. The project combined graph-based reinforcement learning with a speed- and cell-load gate that selected between learned handover control and a rule-based fallback. The design explored when the learned policy should guide a decision and when to use the conventional fallback.</p>
+  <p>This was a four-person team project, supervised by Asst. Prof. Hom Nath Tiwari. The work evaluated handover and load balancing in simulation; Project II received 97/100.</p>
   <div class="project-columns">
     <div><h3>Wireless perspective</h3><p>Represent mobility, signal conditions and cell load; use the speed/load gate to decide when learned control or the conventional fallback should guide handover.</p></div>
     <div><h3>Learning perspective</h3><p>Combine graph representations and attention with deep reinforcement learning, then examine handover behavior and load balancing against configured conventional controllers.</p></div>
   </div>
+  <p><strong>My contribution:</strong> coding, evaluation, validation and analysis across the team project. In the subsequent conference study, I built the Python LTE simulator, designed and trained the PyTorch graph-attention dueling Double-DQN controller, and ran the matched evaluation. This brought together wireless modeling, ML implementation and experimental analysis.</p>
   <div class="notebook"><p><strong>From project to paper.</strong> We subsequently revised the broader major-project work into a two-author conference study focused on handover optimization. Its evaluation and reported results are presented separately on the research page.</p></div>
   <div class="inline-links"><a href="https://github.com/Sange-creator/GNN-DQN-Handover-LoadBalancing">Project repository and report</a><a href="/research/">Conference study</a></div>
 </article>
