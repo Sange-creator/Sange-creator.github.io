@@ -1,7 +1,7 @@
 {% extends 'layout.njk' %}
 {% block content %}
 <div class="page-heading"><h1>Projects &amp; practical work</h1><p>I learn through implementation and experiments: from wireless and ML research to application development, network configuration, and packet analysis.</p></div>
-<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#solvote">SolVote</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Applied AI</a><a href="#clipboard-history">macOS app</a></nav>
+<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#rerankguard">RerankGuard</a><a href="#solvote">SolVote</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Applied AI</a><a href="#clipboard-history">macOS app</a></nav>
 
 <article class="project-block" id="major-project">
   <h2>GNN-DQN Handover Optimization &amp; Load Balancing</h2>
@@ -15,6 +15,14 @@
   </div>
   <div class="notebook"><p><strong>From project to paper.</strong> We subsequently revised the broader major-project work into a two-author conference study focused on handover optimization. Its evaluation and reported results are presented separately on the research page.</p></div>
   <div class="inline-links"><a href="https://github.com/Sange-creator/GNN-DQN-Handover-LoadBalancing">Project repository and report</a><a href="/research/">Conference study</a></div>
+</article>
+
+<article class="project-block" id="rerankguard">
+  <h2>RerankGuard — Selective reranking for hybrid search</h2>
+  <p class="project-meta">Independent study · Information retrieval · Reproducible CPU experiments</p>
+  <p>RerankGuard asks which search queries are worth sending to a cross-encoder. It compares a policy that predicts the potential gain with one that also estimates the risk of moving relevant documents down the ranking.</p>
+  <p>In a held-out evaluation on 1,271 SciFact, NFCorpus, and FiQA queries, the harm-aware policy reduced the average harmed-query rate by 0.81 percentage points at the same 25% reranking budget. The interval for the ranking-quality difference included zero. The repository includes the full protocol, aggregate results, and a demo that runs without model weights or benchmark downloads.</p>
+  <div class="inline-links"><a href="https://github.com/Sange-creator/rerankguard">Repository and setup</a><a href="https://github.com/Sange-creator/rerankguard/blob/main/report/TECHNICAL_REPORT.md">Technical report</a></div>
 </article>
 
 <article class="project-block" id="solvote">
