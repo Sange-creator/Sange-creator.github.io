@@ -33,7 +33,7 @@ if (cvPageImage) {
   document.querySelectorAll('[data-cv-page]').forEach(button => {
     button.addEventListener('click', () => {
       const page = Number(button.dataset.cvPage);
-      cvPageImage.src = `/assets/images/cv-page-${page}.webp`;
+      cvPageImage.src = `/assets/images/cv-page-${page}.webp?v=20261214`;
       cvPageImage.alt = `CV page ${page}: ${pageDescriptions[page - 1]}`;
       document.querySelectorAll('[data-cv-page]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       document.querySelector('[data-cv-status]').textContent = page === 1 ? 'Research & experience' : 'Projects, skills & certificates';

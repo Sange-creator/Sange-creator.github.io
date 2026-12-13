@@ -1,6 +1,6 @@
 ## Current published academic CV
 
-The published academic PDF is the one-page reference-format CV updated in November 2026, including Neural Networks and Deep Learning (DeepLearning.AI). Its editable HTML is `Saange_Tamang_CV_Reference_Format.html`. The CV page embeds `site/assets/documents/Saange_Tamang_Academic_CV.pdf` with direct open and download links.
+The published academic PDF was replaced on 14 December 2026 with the two-page `CV_Saange.pdf` from the Professor folder. It includes six course completions, including MATLAB Onramp and Structuring Machine Learning Projects. The skills list names MATLAB without a qualifier. The site provides previews of both pages and direct PDF open/download links. Earlier HTML and LaTeX versions below are archived sources and must not overwrite this PDF.
 
 The LaTeX files and build instructions below describe earlier CV versions. Do not overwrite the current academic PDF with the earlier two-page LaTeX build.
 
