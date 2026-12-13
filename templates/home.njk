@@ -1,189 +1,53 @@
 {% extends 'layout.njk' %}
 {% block content %}
-<section class="intro intro-revised hero-layout" aria-labelledby="intro-title">
-  <div class="hero-copy">
-    <h1 id="intro-title">{{ profile.name }}</h1>
-    <p class="hero-fieldline">{{ profile.professionalTitle }}</p>
-    <p class="profile-credential">{{ profile.license }}</p>
-    <div class="intro-copy">
-      <p>My primary research interests are wireless communications and machine learning, particularly 5G/6G systems, radio access networks, mobility management, and resource allocation. I’m interested in learning-based network optimization, energy-efficient communications, and reliable decision-making under changing network conditions.</p>
-      <p>My current research combines graph neural networks and reinforcement learning for cellular handover. I built the simulator, trained the controller, and ran a matched evaluation across Kathmandu and Pokhara scenarios. My wider interests include spatiotemporal modeling and efficient ML systems for transportation and cyber-physical systems.</p>
-      <p>Beyond communications, I’m interested in applying machine learning to engineering problems, including semiconductor design and intelligent hardware. I’m seeking research assistant opportunities and funded graduate study beginning Fall 2027, where I can contribute to research while developing new methods and domain expertise.</p>
-    </div>
-    <div class="intro-actions" role="group" aria-label="Contact and CV">
-      <a class="primary-link" href="mailto:{{ profile.email }}">Email me</a>
-      <a href="/cv/">View CV</a>
-      <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261214" download="Saange_Tamang_Academic_CV.pdf">Download CV (PDF)</a>
-    </div>
-  </div>
-  <aside class="hero-contact" aria-label="Profile and contact links">
-    <img class="hero-portrait" src="/assets/images/saange-tamang.webp" width="{{ sizes['saange-tamang'].width }}" height="{{ sizes['saange-tamang'].height }}" alt="Portrait of Saange Tamang" fetchpriority="high">
-    <div class="hero-contact-heading">
-      <p>Paschimanchal Campus, Institute of Engineering<br>Tribhuvan University · Nepal</p>
-    </div>
-    <nav class="social-links" aria-label="Contact and social profiles">
-      <a class="social-link" href="mailto:{{ profile.email }}">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17z"/><path d="m4 6 8 6.5L20 6"/></svg>
-        <span><strong>Email</strong><span>{{ profile.email }}</span></span>
-      </a>
-      <a class="social-link" href="{{ profile.linkedin }}">
-        <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 8.7H2.1V21h3.1zM3.65 3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6M21.9 13.9c0-3.7-2-5.5-4.7-5.5a4.1 4.1 0 0 0-3.7 2v-1.7h-3V21h3.1v-6.1c0-1.6.3-3.2 2.4-3.2 2 0 2.1 1.9 2.1 3.3V21h3.1z"/></svg>
-        <span><strong>LinkedIn</strong><span>linkedin.com/in/saange-tamang</span></span>
-      </a>
-      <a class="social-link" href="{{ profile.github }}">
-        <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg>
-        <span><strong>GitHub</strong><span>github.com/Sange-creator</span></span>
-      </a>
-      <a class="social-link" href="{{ profile.researchgate }}">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5.5 3.5 9 12 12.5 20.5 9z"/><path d="M7 10.5v5c3.1 2.1 6.9 2.1 10 0v-5M20.5 9v6"/></svg>
-        <span><strong>ResearchGate</strong><span>Research profile and manuscript</span></span>
-      </a>
-    </nav>
-  </aside>
+<div class="bio">
+  <img src="/assets/images/saange-tamang.webp" alt="Portrait of Saange Tamang">
+  <h1>{{ profile.name }}</h1>
+  <p>I’m an engineering graduate of Tribhuvan University in Nepal. Wireless communications and machine learning are my main research interests.</p>
+  <p>How should a network decide when to switch a moving phone to a new cell? I built an LTE simulator to study that question and used graph neural networks and reinforcement learning to weigh signal strength against cell load.</p>
+  <p>I’d like to extend this work to 5G/6G radio access networks. I’m also interested in deep learning for chip design.</p>
+  <p>I’m looking for funded graduate research opportunities starting in Fall 2027.</p>
+  <nav aria-label="Contact and profiles">
+    <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+    <a class="social-link" href="{{ profile.github }}">GitHub</a>
+    <a class="social-link" href="{{ profile.linkedin }}">LinkedIn</a>
+    <a class="social-link" href="{{ profile.researchgate }}">ResearchGate</a>
+    <a href="/cv/">View CV</a>
+    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261214" download="Saange_Tamang_Academic_CV.pdf">Download PDF</a>
+  </nav>
+</div>
+<section>
+  <h2>Conference paper</h2>
+  <h3><a href="/research/">{{ profile.paperTitle }}</a></h3>
+  <p>Saange Tamang and Sulav Kandel<br><small>{{ profile.paperStatus }}</small></p>
+  <p>In simulations of Kathmandu traffic, our controllers improved throughput and reduced handovers compared with an A3-style baseline. One tradeoff was that devices more often left their new cell within five seconds.</p>
+  <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
 </section>
-
-<section class="home-section featured-research" aria-labelledby="research-heading">
-  <div class="section-heading"><h2 id="research-heading">Selected research</h2></div>
-  <article class="section-body">
-    <h3 class="publication-title"><a href="/research/">{{ profile.paperTitle }}</a></h3>
-    <p class="status">Saange Tamang (first author), Sulav Kandel (co-author) · {{ profile.paperStatus }}</p>
-    <p>In Kathmandu simulations, three frozen policies achieved 8.86–9.99% higher aggregate throughput and 36.1–53.0% fewer handovers per hour than the configured A3-style baseline. Post-handover stays under five seconds became more common. Proceedings citation pending.</p>
-    <div class="inline-links">
-      <a href="/research/#contribution-heading">My contribution</a>
-      <a href="/research/#findings-heading">Results and tradeoffs</a>
-      <a href="/assets/documents/handover-study.pdf">Manuscript (PDF)</a>
-      <a href="/research/#public-checks">Public code checks</a>
-    </div>
-  </article>
-</section>
-
-<section class="home-section research-skills" aria-labelledby="skills-heading">
-  <div class="section-heading"><h2 id="skills-heading">Research skills</h2></div>
-  <dl class="research-skill-list">
-    <div><dt>Model implementation</dt><dd>Python and PyTorch for graph attention and deep reinforcement learning. <a href="/research/#contribution-heading">Controller work</a></dd></div>
-    <div><dt>Experiment design and analysis</dt><dd>Matched simulation cases, baseline comparisons, and paired analysis of throughput and mobility tradeoffs. <a href="/research/#evaluation-heading">Evaluation protocol</a></dd></div>
-    <div><dt>5G &amp; Open RAN</dt><dd>5G/6G wireless systems and O-RAN architecture fundamentals: radio access network concepts and learning-based network optimization.</dd></div>
-    <div><dt>Network configuration and analysis</dt><dd>IP connectivity, DHCP and DNS in Packet Tracer, and packet inspection in Wireshark. <a href="/projects/#computer-networks">Lab assignments</a></dd></div>
-  </dl>
-</section>
-
-<section class="home-section interests research-directions" aria-labelledby="interests-heading">
-  <div class="section-heading"><h2 id="interests-heading">Research interests</h2></div>
-  <div class="interest-fields">
-    <article class="interest-field">
-      <h3>Wireless &amp; radio access networks</h3>
-      <p>Wireless communications · 5G/6G · Open RAN (O-RAN) · mobility management · cellular network optimization</p>
-      <p>How do delayed signal and load measurements affect mobility decisions?</p>
-    </article>
-    <article class="interest-field">
-      <h3>Artificial intelligence and machine learning</h3>
-      <p>Machine learning · deep learning · neural networks · graph neural networks · reinforcement learning</p>
-      <p>When do graph models generalize to network layouts they have never seen?</p>
-      <p><a href="/research/#next-study">Proposed graph versus MLP comparison</a></p>
-    </article>
-  </div>
-</section>
-
-<section class="home-section" id="experience" aria-labelledby="experience-heading">
-  <div class="section-heading"><h2 id="experience-heading">Telecommunications experience</h2></div>
-  <div class="section-body">
-    <article class="entry">
-      <div class="date-line"><h3>Nepal Telecom (NTC)</h3><span class="date">12 Jan – 27 Mar 2026</span></div>
-      <p class="meta">Engineering Intern · Pokhara, Nepal</p>
-      <p>I conducted a round-trip LTE drive test between Lakeside and Lamachour, tracking signal strength and cell transitions, and inspected radio access network equipment during site visits.</p>
-      <p>I modeled a hybrid mesh in Cisco Packet Tracer, examined routing, DNS, NAT and VPNs, and reviewed optical fiber and FTTH infrastructure alongside NOC performance and fault-investigation workflows.</p>
-      <p>During the internship, I learned how festival traffic can exceed the capacity of fixed cell sites and how Nepal Telecom uses vehicle-mounted base stations to add temporary capacity. That example helped motivate the load-balancing work in <a href="/projects/#major-project">our LTE capstone</a>.</p>
-    </article>
-  </div>
-</section>
-
-<section class="home-section" aria-labelledby="projects-heading">
-  <div class="section-heading"><h2 id="projects-heading">Projects &amp; practical work</h2><a href="/projects/">Project details and source</a></div>
+<section>
+  <h2>Projects</h2>
   <div class="project-index">
-    <article class="entry project-index-entry">
-      <p class="project-type">Major project<span>2025–2026</span></p>
-      <div>
-      <h3><a href="/projects/#major-project">GNN-DQN Handover Optimization &amp; Load Balancing</a></h3>
-      <p class="meta">One year, semesters 7–8 · Four-person team · Project II: 97/100</p>
-      <p>How can an LTE network keep moving users connected without unnecessary handovers or overloaded cells? Our year-long project combined graph-based reinforcement learning with a speed- and cell-load gate that selects learned control or a rule-based fallback. I contributed to implementation, evaluation and analysis; the simulation work developed into our accepted conference study.</p>
-      </div>
-    </article>
-    <article class="entry project-index-entry">
-      <p class="project-type">Retrieval research<span>2026</span></p>
-      <div>
-      <h3><a href="/projects/#rerankguard">RerankGuard — When should search rerank?</a></h3>
-      <p class="meta">Information retrieval · Cross-domain evaluation · CPU benchmarking</p>
-      <p>A study of when to spend extra compute reranking search results. At a matched 25% reranking budget, the harm-aware policy reduced the average harmed-query rate by 0.81 percentage points across three held-out domains. The average ranking-quality difference was inconclusive.</p>
-      </div>
-    </article>
-    <article class="entry project-index-entry">
-      <p class="project-type">Minor project<span>Semester 6 · 2025</span></p>
-      <div>
-      <h3><a href="/projects/#solvote">SolVote</a></h3>
-      <p>A collaborative engineering prototype for voter registration, Solana-based token issuance, and electronic voting.</p>
-      </div>
-    </article>
-    <article class="entry project-index-entry">
-      <p class="project-type">Side project<span>In development</span></p>
-      <div>
-      <h3><a href="/projects/#jamjamnepal">JAMJAMNEPAL — Tourism app</a></h3>
-      <p>I’m developing a tourism application for domestic and international visitors to Nepal, building on a Go/Fiber and MongoDB foundation. AI integration is part of the planned development.</p>
-      </div>
-    </article>
-    <article class="entry project-index-entry">
-      <p class="project-type">Networking labs<span>Hands-on coursework</span></p>
-      <div>
-      <h3><a href="/projects/#computer-networks">Computer networks: configuration &amp; packet analysis</a></h3>
-      <p>Cisco Packet Tracer and Wireshark assignments covering IP configuration, connectivity checks between networks, DHCP/DNS simulation, and packet capture and filtering.</p>
-      </div>
-    </article>
-    <article class="entry project-index-entry">
-      <p class="project-type">Software project<span>Swift · macOS</span></p>
-      <div>
-      <h3><a href="/projects/#clipboard-history">Clipboard History for macOS</a></h3>
-      <p>A native menu-bar application for searching and reusing locally stored text clips, with keyboard shortcuts and no server requirement.</p>
-      </div>
-    </article>
+    <p><a href="/projects/#major-project">LTE handover and load balancing</a> <small>Capstone, semesters 7–8</small></p>
+    <p><a href="/projects/#rerankguard">RerankGuard</a> · When does reranking improve search results?</p>
+    <details><summary>More projects</summary>
+      <p><a href="/projects/#solvote">SolVote</a> · Semester 6</p>
+      <p><a href="/projects/#jamjamnepal">JAMJAMNEPAL tourism app</a></p>
+      <p><a href="/projects/#computer-networks">Network configuration and packet analysis</a></p>
+      <p><a href="/projects/#clipboard-history">Clipboard History for macOS</a></p>
+    </details>
   </div>
 </section>
-
-<section class="home-section" id="education" aria-labelledby="education-heading">
-  <div class="section-heading"><h2 id="education-heading">Education</h2></div>
-  <div class="section-body">
-    <ol class="education-timeline" data-reveal aria-label="Education timeline">
-    {% for education in profile.educationTimeline %}
-      <li class="timeline-entry">
-        <time class="timeline-period">{{ education.period }}</time>
-        <div class="timeline-content">
-          <h3>{{ education.heading }}</h3>
-          {% if education.institution %}<p class="meta">{{ education.institution }}</p>{% endif %}
-          {% if education.result %}<p class="timeline-result"><strong>{{ education.result }}</strong></p>{% endif %}
-        </div>
-      </li>
-    {% endfor %}
-    </ol>
-    <p class="small-note qualification-note">{{ profile.license }}</p>
-  </div>
+<section id="experience">
+  <h2>Experience</h2>
+  <strong>Engineering intern, Nepal Telecom</strong> <small>Pokhara · Jan–Mar 2026</small>
+  <p>On a drive test from Lakeside to Lamachour and back, I tracked signal strength and cell changes. I also joined a maintenance visit to a cell tower.</p>
 </section>
-
-<section class="home-section" aria-labelledby="coursework-heading">
-  <div class="section-heading"><h2 id="coursework-heading">Selected coursework</h2><p>Hardware, machine learning &amp; networked systems</p></div>
-  <dl class="research-skill-list">
-    <div><dt>Hardware &amp; VLSI foundations</dt><dd>Computer Organization &amp; Architecture (COA), Microprocessor, Digital Logic, Electronic Devices &amp; Circuits, Advanced Electronics, and Embedded System.</dd></div>
-    <div><dt>ML &amp; mathematical methods</dt><dd>Discrete Structure (95/100), Data Mining (81/100), Applied Mathematics (81/100), Probability &amp; Statistics, and Data Structure &amp; Algorithm.</dd></div>
-    <div><dt>Systems &amp; communications</dt><dd>Object Oriented Software Engineering (89/100), Computer Network (86/100), Operating Systems (84/100), Database Management Systems, Wireless Communication, and Control System.</dd></div>
-  </dl>
+<section id="education">
+  <h2>Education</h2>
+  {% for e in profile.educationTimeline | reverse %}
+  {% if loop.index == 2 %}<details><summary>Earlier education</summary>{% endif %}
+  <div class="timeline-entry"><strong>{{ e.heading }}</strong> <small>{{ e.period }}</small><br>{% if e.institution %}{{ e.institution }} · {% endif %}{{ e.result }}</div>
+  {% endfor %}
+  </details>
+  <p><small>{{ profile.professionalTitle }}<br>{{ profile.license }}</small></p>
 </section>
-
-<section class="home-section" aria-labelledby="courses-heading">
-  <div class="section-heading"><h2 id="courses-heading">Continuing to learn</h2><p>Alongside projects and research</p></div>
-  <div class="section-body">
-    <ul class="course-list course-list-home">
-      {% for course in profile.courses %}
-      <li><a href="{{ course.url }}">{{ course.title }}</a><span class="meta">{{ course.issuer }}{% if 'coursera.org' in course.url and course.issuer != 'Coursera' %} · Coursera{% endif %} · {{ course.date }}</span></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
 {% endblock %}
