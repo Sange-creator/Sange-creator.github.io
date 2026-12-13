@@ -14,9 +14,7 @@ h1,h2{font:600 2.55rem/1.16 Source,Georgia,serif;letter-spacing:-.025em;color:#1
 h2{font-size:1.65rem;margin:36px 0 13px}
 h3{font-size:1.08rem;line-height:1.45;margin:18px 0 6px}
 p{margin:7px 0 14px}
-.bio img{float:right;width:23%;margin:4px 0 18px 34px;border-radius:3px}
-.bio nav{clear:both;padding-top:5px}
-.bio+section,.project-block{margin-top:34px;border-top:1px solid #dde2e6}
+.project-block{margin-top:34px;border-top:1px solid #dde2e6}
 small,.small-note,.project-meta,figcaption,.meta{color:#546272;font-size:.91rem}
 strong+small,a+small{margin-left:8px}
 .timeline-entry,details{margin:12px 0}
@@ -34,8 +32,55 @@ button[aria-pressed=true],button:hover{background:#164c73;color:white}
 body{font-size:15px}
 .site-header{margin-bottom:26px;padding:16px 0}
 nav,.site-header{gap:6px 12px}
-.bio img{width:27%;margin:0 0 10px 14px}
 h1{font-size:1.95rem}
 h2{font-size:1.45rem}
 strong+small,a+small{display:block;margin:0}
+}
+
+.bio {
+  display:grid;
+  grid-template-columns:1fr 172px;
+  column-gap:40px;
+  align-items:center;
+}
+.bio img {
+  grid-area:1/2/3/3;
+  align-self:start;
+  margin-top:6px;
+  border-radius:10px;
+}
+.bio h1 {margin-bottom:10px}
+.bio nav {grid-column:1/-1;margin-top:6px;gap:6px 21px}
+.story strong {color:#193c55;font-weight:600}
+.bio ~ section {
+  margin-top:32px;
+  padding:26px 0 0 36px;
+  border-top:1px solid #e1e7eb;
+}
+.bio ~ section h2 {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin:0 0 16px -36px;
+  font-size:1.48rem;
+}
+.bio ~ section svg {color:#39738a}
+.bio ~ section h3 {margin-top:0;font-weight:600}
+.bio ~ section summary {font-size:.9rem}
+.bio ~ section small {font-size:.88rem}
+.project-index>p,.timeline-entry,#experience>strong {line-height:1.55}
+.project-index>p,#experience>strong+small,.timeline-entry small {margin-bottom:6px}
+@media(min-width:730px){
+  .project-index>p small,#experience>strong+small,.timeline-entry small {float:right}
+}
+@media(max-width:729px){
+  .bio {grid-template-columns:1fr 21%;column-gap:12px;row-gap:12px}
+  .bio img {grid-area:1/2;margin:0;max-width:98px;justify-self:end}
+  .bio h1 {font-size:clamp(1.65rem,7vw,2.3rem);margin:0}
+  .story {grid-column:1/-1}
+  .story p:last-child {margin-bottom:0}
+  .bio nav {gap:6px 14px;font-size:.88rem}
+  .bio ~ section {padding:22px 0 0;margin-top:24px}
+  .bio ~ section h2 {margin-left:0;gap:9px}
+  .bio ~ section small {display:block;margin-left:0}
 }

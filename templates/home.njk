@@ -1,33 +1,37 @@
 {% extends 'layout.njk' %}
 {% block content %}
+{% macro heading(title, path) %}
+<h2><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="{{ path }}"/></svg>{{ title }}</h2>
+{% endmacro %}
 <div class="bio">
-  <img src="/assets/images/saange-tamang.webp" alt="Portrait of Saange Tamang">
+  <img src="/assets/images/saange-tamang.webp" width="400" height="400" alt="Portrait of Saange Tamang">
   <h1>{{ profile.name }}</h1>
-  <p>I’m an engineering graduate of Tribhuvan University in Nepal. Wireless communications and machine learning are my main research interests.</p>
-  <p>How should a network decide when to switch a moving phone to a new cell? I built an LTE simulator to study that question and used graph neural networks and reinforcement learning to weigh signal strength against cell load.</p>
-  <p>I’d like to extend this work to 5G/6G radio access networks. I’m also interested in deep learning for chip design.</p>
-  <p>I’m looking for funded graduate research opportunities starting in Fall 2027.</p>
+  <div class="story">
+    <p>I’m an electronics and communication engineer from Nepal and a graduate of Tribhuvan University. Wireless communications and machine learning are my main research interests.</p>
+    <p>I love building simulations to see how ideas hold up in practice. In my research, I simulated vehicle movement in Kathmandu and tested how a network could keep a phone connected without switching towers too often.</p>
+    <p>For <strong>Fall 2027</strong>, I’m looking for funded graduate study and research assistantships in 5G/6G radio access networks. I’d also love to explore deep learning for chip design.</p>
+  </div>
   <nav aria-label="Contact and profiles">
-    <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+    <a href="mailto:{{ profile.email }}">Email</a>
     <a class="social-link" href="{{ profile.github }}">GitHub</a>
     <a class="social-link" href="{{ profile.linkedin }}">LinkedIn</a>
     <a class="social-link" href="{{ profile.researchgate }}">ResearchGate</a>
     <a href="/cv/">View CV</a>
-    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261214" download="Saange_Tamang_Academic_CV.pdf">Download PDF</a>
+    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261214" download="Saange_Tamang_Academic_CV.pdf">Download CV</a>
   </nav>
 </div>
 <section>
-  <h2>Conference paper</h2>
+  {{ heading('Conference paper', 'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5') }}
   <h3><a href="/research/">{{ profile.paperTitle }}</a></h3>
   <p>Saange Tamang and Sulav Kandel<br><small>{{ profile.paperStatus }}</small></p>
-  <p>In simulations of Kathmandu traffic, our controllers improved throughput and reduced handovers compared with an A3-style baseline. One tradeoff was that devices more often left their new cell within five seconds.</p>
+  <p>We used graph neural networks and reinforcement learning to decide when a phone should switch cells. In Kathmandu simulations, phones switched less often overall, but more of those switches led to stays shorter than five seconds.</p>
   <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
 </section>
 <section>
-  <h2>Projects</h2>
+  {{ heading('Projects', 'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z M2 10h20') }}
   <div class="project-index">
     <p><a href="/projects/#major-project">LTE handover and load balancing</a> <small>Capstone, semesters 7–8</small></p>
-    <p><a href="/projects/#rerankguard">RerankGuard</a> · When does reranking improve search results?</p>
+    <p><a href="/projects/#rerankguard">RerankGuard</a> <small>Search result reranking</small></p>
     <details><summary>More projects</summary>
       <p><a href="/projects/#solvote">SolVote</a> · Semester 6</p>
       <p><a href="/projects/#jamjamnepal">JAMJAMNEPAL tourism app</a></p>
@@ -37,17 +41,17 @@
   </div>
 </section>
 <section id="experience">
-  <h2>Experience</h2>
+  {{ heading('Experience', 'M3 7h18v13H3z M8 7V4h8v3 M3 11q9 4 18 0 M12 12v3') }}
   <strong>Engineering intern, Nepal Telecom</strong> <small>Pokhara · Jan–Mar 2026</small>
   <p>On a drive test from Lakeside to Lamachour and back, I tracked signal strength and cell changes. I also joined a maintenance visit to a cell tower.</p>
 </section>
 <section id="education">
-  <h2>Education</h2>
+  {{ heading('Education', 'M1 9l11-5 11 5-11 5z M5 11v6q7 5 14 0v-6 M22 10v7') }}
   {% for e in profile.educationTimeline | reverse %}
   {% if loop.index == 2 %}<details><summary>Earlier education</summary>{% endif %}
   <div class="timeline-entry"><strong>{{ e.heading }}</strong> <small>{{ e.period }}</small><br>{% if e.institution %}{{ e.institution }} · {% endif %}{{ e.result }}</div>
   {% endfor %}
   </details>
-  <p><small>{{ profile.professionalTitle }}<br>{{ profile.license }}</small></p>
+  <p><small>{{ profile.license }}</small></p>
 </section>
 {% endblock %}
