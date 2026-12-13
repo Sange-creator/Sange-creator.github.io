@@ -7,30 +7,30 @@
   <img src="/assets/images/saange-tamang.webp" width="400" height="400" alt="Portrait of Saange Tamang">
   <h1>{{ profile.name }}</h1>
   <div class="story">
-    <p>I’m an electronics and communication engineer from Nepal and a graduate of Tribhuvan University. Wireless communications and machine learning are my main research interests.</p>
-    <p>I love building simulations to see how ideas hold up in practice. In my research, I simulated vehicle movement in Kathmandu and tested how a network could keep a phone connected without switching towers too often.</p>
-    <p>For <strong>Fall 2027</strong>, I’m looking for funded graduate study and research assistantships in 5G/6G radio access networks. I’d also love to explore deep learning for chip design.</p>
+    <p>I’m Saange, an electronics and communication engineer from Nepal and a graduate of Tribhuvan University. My main interest is wireless communications, especially how networks keep us connected on the move.</p>
+    <p>During a drive test in Pokhara, I tracked how often a phone switched between cell towers. I love building simulations that let me experiment with what I see in the field. In my research, I used machine learning to see whether a phone could switch less often and still stay connected.</p>
+    <p>I’m looking for a funded graduate program or research assistantship starting in <strong>Fall 2027</strong>. I’d especially like to work on 5G/6G radio access networks. I’m also open to other applications of machine learning, from deep learning for chip design to predicting traffic patterns.</p>
   </div>
   <nav aria-label="Contact and profiles">
-    <a href="mailto:{{ profile.email }}">Email</a>
-    <a class="social-link" href="{{ profile.github }}">GitHub</a>
-    <a class="social-link" href="{{ profile.linkedin }}">LinkedIn</a>
-    <a class="social-link" href="{{ profile.researchgate }}">ResearchGate</a>
-    <a href="/cv/">View CV</a>
-    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261214" download="Saange_Tamang_Academic_CV.pdf">Download CV</a>
+    <a href="mailto:{{ profile.email }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Email"></use></svg>Email</a>
+    <a class="social-link" href="{{ profile.github }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Github"></use></svg>GitHub</a>
+    <a class="social-link" href="{{ profile.linkedin }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Linkedin"></use></svg>LinkedIn</a>
+    <a class="social-link" href="{{ profile.researchgate }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Researchgate"></use></svg>ResearchGate</a>
+    <a href="/cv/"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#View"></use></svg>View CV</a>
+    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261214" download="Saange_Tamang_Academic_CV.pdf"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Download"></use></svg>Download CV</a>
   </nav>
 </div>
 <section>
   {{ heading('Conference paper', 'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5') }}
   <h3><a href="/research/">{{ profile.paperTitle }}</a></h3>
   <p>Saange Tamang and Sulav Kandel<br><small>{{ profile.paperStatus }}</small></p>
-  <p>We used graph neural networks and reinforcement learning to decide when a phone should switch cells. In Kathmandu simulations, phones switched less often overall, but more of those switches led to stays shorter than five seconds.</p>
+  <p>We combined graph neural networks with reinforcement learning to decide when a phone should switch cells. In Kathmandu simulations, phones switched less often overall, but more of those switches led to stays shorter than five seconds.</p>
   <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
 </section>
 <section>
   {{ heading('Projects', 'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z M2 10h20') }}
   <div class="project-index">
-    <p><a href="/projects/#major-project">LTE handover and load balancing</a> <small>Capstone, semesters 7–8</small></p>
+    <p><a href="/projects/#major-project">LTE handover and load balancing</a> <small>Wireless communications · semesters 7–8</small></p>
     <p><a href="/projects/#rerankguard">RerankGuard</a> <small>Search result reranking</small></p>
     <details><summary>More projects</summary>
       <p><a href="/projects/#solvote">SolVote</a> · Semester 6</p>
