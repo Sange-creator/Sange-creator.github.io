@@ -39,9 +39,9 @@ const citation = `@unpublished{tamang2026handover,
 }
 `;
 const pages = [
-  { template: 'home.njk', file: 'index.html', path: '/', title: 'Saange Tamang | Wireless Communications & AI/ML', nav: 'home', description: 'Saange Tamang, Nepal Engineering Council licensed Electronics, Communication and Information Engineer exploring research in wireless communications and AI/ML.' },
+  { template: 'home.njk', file: 'index.html', path: '/', title: 'Saange Tamang | Wireless Communications & AI/ML', nav: 'home', description: 'Saange Tamang, an engineer from Nepal working on wireless communications and applied AI, including cellular handover, search and LLM agents.' },
   { template: 'research.njk', file: 'research/index.html', path: '/research/', title: 'Research | Saange Tamang', nav: 'research', description: 'Graph attention and Double DQN for cellular handover: methods, paired simulation evaluation, findings, and limitations.' },
-  { template: 'projects.njk', file: 'projects/index.html', path: '/projects/', title: 'Projects | Saange Tamang', nav: 'projects', description: 'Wireless and ML research projects, SolVote, JAMJAMNEPAL tourism development, Packet Tracer and Wireshark networking labs, and macOS software.' },
+  { template: 'projects.njk', file: 'projects/index.html', path: '/projects/', title: 'Projects | Saange Tamang', nav: 'projects', description: 'Projects by Saange Tamang in wireless communications, AI agents, search, video processing and software development.' },
   { template: 'cv.njk', file: 'cv/index.html', path: '/cv/', title: 'Curriculum Vitae | Saange Tamang', nav: 'cv', description: 'Academic CV, research experience, telecommunications internship, technical preparation, and verified course credentials.' },
   { template: '404.njk', file: '404.html', path: '/404.html', title: 'Page not found | Saange Tamang', nav: '', description: 'Return to Saange Tamang’s academic website.' }
 ];

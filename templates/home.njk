@@ -7,9 +7,10 @@
   <img src="/assets/images/saange-tamang.webp" width="400" height="400" alt="Portrait of Saange Tamang">
   <h1>{{ profile.name }}</h1>
   <div class="story">
-    <p>I’m Saange, an electronics and communication engineer from Nepal and a graduate of Tribhuvan University. My main interest is wireless communications, especially how networks keep us connected on the move.</p>
-    <p>During a drive test in Pokhara, I tracked how often a phone switched between cell towers. I love building simulations that let me experiment with what I see in the field. In my research, I used machine learning to see whether a phone could switch less often and still stay connected.</p>
-    <p>I’m looking for a funded graduate program or research assistantship starting in <strong>Fall 2027</strong>. I’d especially like to work on 5G/6G radio access networks. I’m also open to other applications of machine learning, from deep learning for chip design to predicting traffic patterns.</p>
+    <p>I’m Saange, an electronics and communication engineer from Nepal. My two main interests are wireless communications and applied AI.</p>
+    <p>On a drive from Lakeside to Lamachour during my Nepal Telecom internship, I tracked when a phone switched cell towers. I love the freedom that building my own LTE simulator gave me. I could run a route twice, change just one decision rule and see how it affected the connection.</p>
+    <p>These days I’m also building with large language models (LLMs). I built an <a href="/projects/#front-desk">AI agent</a> for a fictional hotel in Pokhara to explore a question that fascinates me. When should an agent act on its own, and when should it ask a person first?</p>
+    <p>For <strong>Fall 2027</strong>, I’m seeking funded graduate study or a research assistantship. I’d love to work on 5G/6G radio access networks, AI agents or other practical applications of machine learning.</p>
   </div>
   <nav aria-label="Contact and profiles">
     <a href="mailto:{{ profile.email }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Email"></use></svg>Email</a>
@@ -24,14 +25,16 @@
   {{ heading('Conference paper', 'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5') }}
   <h3><a href="/research/">{{ profile.paperTitle }}</a></h3>
   <p>Saange Tamang and Sulav Kandel<br><small>{{ profile.paperStatus }}</small></p>
-  <p>We combined graph neural networks with reinforcement learning to decide when a phone should switch cells. In Kathmandu simulations, phones switched less often overall, but more of those switches led to stays shorter than five seconds.</p>
+  <p>We used graph neural networks and reinforcement learning to decide when a phone should switch cells. In Kathmandu simulations, phones switched less often overall, but more of those switches led to stays shorter than five seconds.</p>
   <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
 </section>
 <section>
   {{ heading('Projects', 'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z M2 10h20') }}
   <div class="project-index">
     <p><a href="/projects/#major-project">LTE handover and load balancing</a> <small>Wireless communications · semesters 7–8</small></p>
-    <p><a href="/projects/#rerankguard">RerankGuard</a> <small>Search result reranking</small></p>
+    <p><a href="/projects/#front-desk">AI front desk for a Pokhara hotel</a> <small>Gemini · Tool use and human approval</small></p>
+    <p><a href="/projects/#rerankguard">RerankGuard</a> <small>Deep learning for search</small></p>
+    <p><a href="/projects/#clipper">Clipper</a> <small>Speech transcription and video highlights</small></p>
     <details><summary>More projects</summary>
       <p><a href="/projects/#solvote">SolVote</a> · Semester 6</p>
       <p><a href="/projects/#jamjamnepal">JAMJAMNEPAL tourism app</a></p>
@@ -43,7 +46,7 @@
 <section id="experience">
   {{ heading('Experience', 'M3 7h18v13H3z M8 7V4h8v3 M3 11q9 4 18 0 M12 12v3') }}
   <strong>Engineering intern, Nepal Telecom</strong> <small>Pokhara · Jan–Mar 2026</small>
-  <p>On a drive test from Lakeside to Lamachour and back, I tracked signal strength and cell changes. I also joined a maintenance visit to a cell tower.</p>
+  <p>I joined an LTE drive test and a cell tower maintenance visit. I also modeled a network in Cisco Packet Tracer and learned how engineers investigate faults at the network operations center.</p>
 </section>
 <section id="education">
   {{ heading('Education', 'M1 9l11-5 11 5-11 5z M5 11v6q7 5 14 0v-6 M22 10v7') }}

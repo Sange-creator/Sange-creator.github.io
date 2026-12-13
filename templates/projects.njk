@@ -1,7 +1,7 @@
 {% extends 'layout.njk' %}
 {% block content %}
 <div class="page-heading"><h1>Projects</h1></div>
-<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#rerankguard">RerankGuard</a><a href="#solvote">SolVote</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Applied AI</a><a href="#clipboard-history">macOS app</a></nav>
+<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#front-desk">AI front desk</a><a href="#rerankguard">RerankGuard</a><a href="#solvote">SolVote</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Clipper</a><a href="#clipboard-history">macOS app</a></nav>
 
 <article class="project-block" id="major-project">
   <h2>GNN-DQN Handover Optimization &amp; Load Balancing</h2>
@@ -16,6 +16,14 @@
   <p><strong>My contribution:</strong> coding, evaluation, validation and analysis across the team project. In the subsequent conference study, I built the Python LTE simulator, designed and trained the PyTorch graph-attention dueling Double-DQN controller, and ran the matched evaluation. This brought together wireless modeling, ML implementation and experimental analysis.</p>
   <div class="notebook"><p><strong>From project to paper.</strong> We subsequently revised the broader major-project work into a two-author conference study focused on handover optimization. Its evaluation and reported results are presented separately on the research page.</p></div>
   <div class="inline-links"><a href="https://github.com/Sange-creator/GNN-DQN-Handover-LoadBalancing">Project repository and report</a><a href="/research/">Conference study</a></div>
+</article>
+
+<article class="project-block" id="front-desk">
+  <h2>AI front desk</h2>
+  <p class="project-meta">AI agent prototype · Gemini · FastAPI</p>
+  <p>I built a front-desk agent for a fictional hotel in Pokhara to explore how much responsibility to give a language model. If a guest asks for a room, the agent can check availability and quote a price. A staff member has to approve the booking.</p>
+  <p>I wanted to see what happened between the guest’s question and the agent’s answer, so the interface shows each tool call, its result and any errors. Ten scripted conversations test whether the agent chooses the right tools, reports the facts accurately and waits for approval.</p>
+  <div class="inline-links"><a href="https://github.com/Sange-creator/gemini-agent-prototype">Source, tests and offline demo</a></div>
 </article>
 
 <article class="project-block" id="rerankguard">
