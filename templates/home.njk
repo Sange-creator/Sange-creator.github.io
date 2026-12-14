@@ -24,18 +24,30 @@
   {{ heading('Conference paper', 'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5') }}
   <h3><a href="/research/">{{ profile.paperTitle }}</a></h3>
   <p>Saange Tamang and Sulav Kandel<br><small>{{ profile.paperStatus }}</small></p>
-  <p>We used graph neural networks and reinforcement learning to decide when a phone should switch cells. In Kathmandu simulations, phones switched less often overall, but more of those switches led to stays shorter than five seconds.</p>
+  <p>As first author, I built a Python LTE simulator and trained a controller in PyTorch that combines graph neural networks with reinforcement learning to decide when a moving device should switch cells. Across 639 held-out Kathmandu simulations, the three trained policies delivered 8.86–9.99% higher aggregate throughput and 36.1–53.0% fewer handovers per hour than the A3-style baseline. The tradeoff was a higher share of handovers followed by less than five seconds in the new cell.</p>
   <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
 </section>
 <section>
-  {{ heading('Projects', 'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z M2 10h20') }}
+  {{ heading('Selected projects', 'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z M2 10h20') }}
   <div class="project-index">
-    <p><a href="/projects/#major-project">LTE handover and load balancing</a> <small>Wireless communications · semesters 7–8</small></p>
-    <p><a href="/projects/#front-desk">AI front desk for a Pokhara hotel</a> <small>Gemini · Tool use and human approval</small></p>
-    <p><a href="/projects/#rerankguard">RerankGuard</a> <small>Deep learning for search</small></p>
-    <p><a href="/projects/#clipper">Clipper</a> <small>Speech transcription and video highlights</small></p>
+    <article>
+      <h3><a href="/projects/#major-project">LTE handover optimization and load balancing</a></h3>
+      <small>Major project · Wireless communications · semesters 7–8 · 2025–2026</small>
+      <p>Our four-person team studied how an LTE network should choose a serving cell when the strongest signal comes from a busy tower. I implemented the logic that uses vehicle speed and cell load to choose between a trained controller and a conventional rule. I also helped validate the simulator and analyze how traffic shifted between cells. This work led to our conference paper.</p>
+    </article>
+    <article>
+      <h3><a href="/projects/#solvote">SolVote — electronic voting prototype</a></h3>
+      <small>Minor project · Semester 6 · February–August 2025</small>
+      <p>Our team connected a Raspberry Pi, an RFID reader and a fingerprint scanner to a web voting application. I worked on voter and candidate registration and the software that issued voting tokens on Solana. My part of the project linked the voter records in MongoDB to the hardware verification process and the digital ballot.</p>
+    </article>
+    <article>
+      <h3><a href="/projects/#rerankguard">RerankGuard — selective reranking for search</a></h3>
+      <small>Independent research · Information retrieval and deep learning</small>
+      <p>A search model can push useful results down the list when it reorders them. I built RerankGuard to estimate that risk before deciding which queries to rerank. I tested it against a model that considered only the potential gain. Across 1,271 held-out queries, RerankGuard reduced the average share of queries with worse results by 0.81 percentage points at the same 25% reranking budget. The difference in overall ranking quality was inconclusive.</p>
+    </article>
     <details><summary>More projects</summary>
-      <p><a href="/projects/#solvote">SolVote</a> · Semester 6</p>
+      <p><a href="/projects/#front-desk">AI front desk</a></p>
+      <p><a href="/projects/#clipper">Clipper</a></p>
       <p><a href="/projects/#jamjamnepal">JAMJAMNEPAL tourism app</a></p>
       <p><a href="/projects/#computer-networks">Network configuration and packet analysis</a></p>
       <p><a href="/projects/#clipboard-history">Clipboard History for macOS</a></p>

@@ -1,7 +1,7 @@
 {% extends 'layout.njk' %}
 {% block content %}
 <div class="page-heading"><h1>Projects</h1></div>
-<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#front-desk">AI front desk</a><a href="#rerankguard">RerankGuard</a><a href="#solvote">SolVote</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Clipper</a><a href="#clipboard-history">macOS app</a></nav>
+<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#solvote">SolVote</a><a href="#rerankguard">RerankGuard</a><a href="#front-desk">AI front desk</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Clipper</a><a href="#clipboard-history">macOS app</a></nav>
 
 <article class="project-block" id="major-project">
   <h2>GNN-DQN Handover Optimization &amp; Load Balancing</h2>
@@ -18,12 +18,13 @@
   <div class="inline-links"><a href="https://github.com/Sange-creator/GNN-DQN-Handover-LoadBalancing">Project repository and report</a><a href="/research/">Conference study</a></div>
 </article>
 
-<article class="project-block" id="front-desk">
-  <h2>AI front desk</h2>
-  <p class="project-meta">AI agent prototype · Gemini · FastAPI</p>
-  <p>I built a front-desk agent for a fictional hotel in Pokhara to explore how much responsibility to give a language model. If a guest asks for a room, the agent can check availability and quote a price. A staff member has to approve the booking.</p>
-  <p>I wanted to see what happened between the guest’s question and the agent’s answer, so the interface shows each tool call, its result and any errors. Ten scripted conversations test whether the agent chooses the right tools, reports the facts accurately and waits for approval.</p>
-  <div class="inline-links"><a href="https://github.com/Sange-creator/gemini-agent-prototype">Source, tests and offline demo</a></div>
+<article class="project-block" id="solvote">
+  <h2>SolVote</h2>
+  <p class="project-meta">Undergraduate minor project · Semester 6 · February–August 2025</p>
+  <p>A collaborative electronic-voting and token-distribution prototype covering three stages: voter and candidate registration, Solana-based voting-token issuance, and digital ballot casting.</p>
+  <p>The implementation brings together React and TypeScript interfaces, Node.js/Express services, MongoDB data models, and Solana Web3.js. I contributed to the project’s coding and evaluation within the team.</p>
+  <p>The team prototyped voter identification with Raspberry Pi, RFID cards, an MFRC522 reader, and a fingerprint scanner. My software work included registration and token issuance.</p>
+  <div class="inline-links"><a href="https://github.com/Sange-creator/Project-Solvote">Project repository</a></div>
 </article>
 
 <article class="project-block" id="rerankguard">
@@ -34,13 +35,12 @@
   <div class="inline-links"><a href="https://github.com/Sange-creator/rerankguard">Repository and setup</a><a href="https://github.com/Sange-creator/rerankguard/blob/main/report/TECHNICAL_REPORT.md">Technical report</a></div>
 </article>
 
-<article class="project-block" id="solvote">
-  <h2>SolVote</h2>
-  <p class="project-meta">Undergraduate minor project · Semester 6 · February–August 2025</p>
-  <p>A collaborative electronic-voting and token-distribution prototype covering three stages: voter and candidate registration, Solana-based voting-token issuance, and digital ballot casting.</p>
-  <p>The implementation brings together React and TypeScript interfaces, Node.js/Express services, MongoDB data models, and Solana Web3.js. I contributed to the project’s coding and evaluation within the team.</p>
-  <p>The team prototyped voter identification with Raspberry Pi, RFID cards, an MFRC522 reader, and a fingerprint scanner. My software work included registration and token issuance.</p>
-  <div class="inline-links"><a href="https://github.com/Sange-creator/Project-Solvote">Project repository</a></div>
+<article class="project-block" id="front-desk">
+  <h2>AI front desk</h2>
+  <p class="project-meta">AI agent prototype · Gemini · FastAPI</p>
+  <p>I built a front-desk agent for a fictional hotel in Pokhara to explore how much responsibility to give a language model. If a guest asks for a room, the agent can check availability and quote a price. A staff member has to approve the booking.</p>
+  <p>I wanted to see what happened between the guest’s question and the agent’s answer, so the interface shows each tool call, its result and any errors. Ten scripted conversations test whether the agent chooses the right tools, reports the facts accurately and waits for approval.</p>
+  <div class="inline-links"><a href="https://github.com/Sange-creator/gemini-agent-prototype">Source, tests and offline demo</a></div>
 </article>
 
 <article class="project-block" id="jamjamnepal">
