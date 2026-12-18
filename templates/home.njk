@@ -17,7 +17,7 @@
     <a class="social-link" href="{{ profile.linkedin }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Linkedin"></use></svg>LinkedIn</a>
     <a class="social-link" href="{{ profile.researchgate }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Researchgate"></use></svg>ResearchGate</a>
     <a href="/cv/"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#View"></use></svg>View CV</a>
-    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261214" download="Saange_Tamang_Academic_CV.pdf"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Download"></use></svg>Download CV</a>
+    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261219" download="Saange_Tamang_Academic_CV.pdf"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Download"></use></svg>Download CV</a>
   </nav>
 </div>
 <section>
@@ -25,7 +25,14 @@
   <h3><a href="/research/">{{ profile.paperTitle }}</a></h3>
   <p>Saange Tamang and Sulav Kandel<br><small>{{ profile.paperStatus }}</small></p>
   <p>As first author, I built a Python LTE simulator and trained a controller in PyTorch that combines graph neural networks with reinforcement learning to decide when a moving device should switch cells. Across 639 held-out Kathmandu simulations, the three trained policies delivered 8.86–9.99% higher aggregate throughput and 36.1–53.0% fewer handovers per hour than the A3-style baseline. The tradeoff was a higher share of handovers followed by less than five seconds in the new cell.</p>
-  <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
+  <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="{{ profile.zenodo }}">Zenodo</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
+</section>
+<section id="ongoing-research">
+  {{ heading('Ongoing research', 'M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1 M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z') }}
+  <h3><a href="/research/#conformal-beam">{{ profile.beamTitle }}</a></h3>
+  <p><small>{{ profile.beamStatus }} · Dec 2026 – present</small></p>
+  <p>I’m studying how to guarantee the miss rate of variable-length 60 GHz mmWave beam lists when moving to an unseen base station with only a few full 64-beam sweeps. On measured DeepSense 6G data, cutoffs borrowed from other sites miss up to 26% of requests at a 10% target (and feature reweighting does not restore the guarantee), while site-calibrated difficulty-aware lists held 8.8% misses with 26.4 vs 34.9 beams on a locked held-out site. Follow-up ablations also surfaced honest limits: per-group reliability costs ~40-beam lists, and a model-free 20-reading coarse-to-fine search beats raw conformal lists on this oversampled codebook—guiding how the paper is being reframed.</p>
+  <div class="inline-links"><a href="/research/#conformal-beam">Study details and limits</a></div>
 </section>
 <section>
   {{ heading('Selected projects', 'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z M2 10h20') }}

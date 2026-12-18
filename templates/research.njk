@@ -2,9 +2,10 @@
 {% block content %}
 <div class="page-heading">
   <h1>Research</h1>
-  <p>My current work connects cellular mobility management with graph learning and reinforcement learning.</p>
+  <p>My research connects cellular mobility management and uncertainty-aware mmWave beam prediction with machine learning.</p>
 </div>
-<article>
+<nav class="project-toc" aria-label="Research studies on this page"><a href="#handover-paper">Conference paper: handover RL</a><a href="#conformal-beam">Ongoing: mmWave conformal risk control</a></nav>
+<article id="handover-paper">
   <header class="paper-header">
     <h2>{{ profile.paperTitle }}</h2>
     <p class="authors"><strong>Saange Tamang</strong> (first author), Sulav Kandel (co-author)<br><span class="small-note">Paschimanchal Campus, Institute of Engineering, Tribhuvan University</span></p>
@@ -12,6 +13,7 @@
     <div class="inline-links">
       <a href="/assets/documents/handover-study.pdf">Read paper <span class="small-note">(PDF)</span></a>
       <a href="{{ profile.code }}">Research code</a>
+      <a href="{{ profile.zenodo }}">Zenodo</a>
       <a href="/assets/documents/handover-study.bib" download>Download citation</a>
     </div>
     <div class="study-summary">
@@ -120,4 +122,58 @@
     <p class="small-note">The repository includes a <a href="{{ profile.code }}/tree/main/hpcorbit">graph-free comparison workflow</a>. Matched learned-policy results are pending.</p>
   </div>
 </section>
+
+<article class="project-block" id="conformal-beam">
+  <header class="paper-header">
+    <h2>{{ profile.beamTitle }}</h2>
+    <p class="status">{{ profile.beamStatus }}<br><span class="small-note">Measured evaluation on DeepSense 6G (60 GHz, 64-beam codebook) · Dec 2026 – present</span></p>
+    <div class="study-summary">
+      <p><strong>Current picture.</strong> On measured DeepSense 6G data, borrowing conformal cutoffs from other sites misses up to 26% of requests at a 10% target, and feature reweighting does not restore the guarantee. Calibrating variable-length, power-aware lists with 9 sweeps at the new site kept a one-shot locked test at <strong>8.8% misses</strong> while shrinking lists from <strong>34.9 to 26.4 beams</strong>. Later stress tests also surfaced key limits—including a 20-reading model-free coarse-to-fine search that hits 0–0.2% misses on this oversampled codebook—so the study is being reframed before confirmation on a second unseen site.</p>
+    </div>
+  </header>
+
+  <section class="section-row" aria-labelledby="beam-question-heading">
+    <h2 class="section-label" id="beam-question-heading">Problem &amp; method</h2>
+    <div class="section-body">
+      <p>At a new mmWave base station, a model trained elsewhere ranks 64 directional beams from vehicle GPS position—but antenna orientation, road distance, blockage, and noise floor all change between sites. Instead of trying a fixed 8 beams, we let the list length vary per request so that the miss rate (no listed beam within 1 dB of the strongest measured beam) stays at or below 10%, using only a small budget of full 64-beam sweeps at the new site.</p>
+      <p>We use a normalized split conformal rule, <code>k(x) = ⌈q · d(x)⌉</code>: the difficulty shape <code>d(x)</code> is learned on source sites from label-free features (distance to the nearest pilot sweep, tower range, ranker confidence and entropy), while the scale <code>q</code> is calibrated strictly on the new site’s own sweeps so finite-sample validity does not depend on the source sites.</p>
+    </div>
+  </section>
+
+  <section class="section-row" aria-labelledby="beam-results-heading">
+    <h2 class="section-label" id="beam-results-heading">Key findings</h2>
+    <div class="section-body">
+      <p>All measured splits group scenarios sharing a base station into a single site, use calibrated GPS where available (scenarios 3, 4, 8, 9), and hold out whole driving sequences. Every experiment protocol was written before running.</p>
+      <section class="table-wrap" aria-label="DeepSense 6G conformal beam-list results" tabindex="0">
+        <table>
+          <caption>Selected measured results (10% target miss rate; miss = no beam within 1 dB of best).</caption>
+          <thead><tr><th scope="col">Experiment / site</th><th scope="col">Method (setup sweeps)</th><th scope="col">Miss rate</th><th scope="col">Readings / req</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Locked site 8/9<br><span class="small-note">Pre-registered, one shot</span></th><td>Top 8 fixed (6 fit)</td><td class="num">39.1%</td><td class="num">8.0</td></tr>
+            <tr><th scope="row">Locked site 8/9</th><td>One fixed length (6+9)</td><td class="num">9.1%</td><td class="num">34.9</td></tr>
+            <tr><th scope="row">Locked site 8/9</th><td><strong>Difficulty-aware (6+9, lookup)</strong></td><td class="num"><strong>8.8%</strong></td><td class="num"><strong>26.4</strong></td></tr>
+            <tr><th scope="row">Locked site 8/9</th><td>Borrowed, reweighted (6+0)</td><td class="num">11.8%</td><td class="num">33.5</td></tr>
+            <tr><th scope="row">Locked site 8/9</th><td>Difficulty-aware (16+9, lookup / transfer)</td><td class="num">8.7% / 8.2%</td><td class="num">17.7 / 16.0</td></tr>
+            <tr><th scope="row">Dev groups A / B / E<br><span class="small-note">Stronger baselines</span></th><td>APS conformal (6+9, lookup)</td><td class="num">8.2–10.7%</td><td class="num">31.3–38.2</td></tr>
+            <tr><th scope="row">Dev groups A / B / E</th><td><strong>Model-free coarse-to-fine (0 sweeps)</strong></td><td class="num"><strong>0.0–0.2%</strong></td><td class="num"><strong>20.0</strong></td></tr>
+            <tr><th scope="row">Dev groups A / B / E<br><span class="small-note">Exploratory</span></th><td>Conformal coarse search (6+9)</td><td class="num">1.7–3.8%</td><td class="num">13–17</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <ul>
+        <li><strong>Shift breaks borrowed guarantees:</strong> on development groups (15 sweeps), cutoffs carried over from other sites missed up to 26% of requests, and SCAN-BEST-style feature reweighting still missed 12–20% with the transfer ranker (and 11.8% with lookup on locked site 8/9). Power-aware scoring saved 13–18 beams per request versus exact-best scoring at the same target.</li>
+        <li><strong>Difficulty-aware lists held on a locked site:</strong> on held-out site 8/9 (frozen code, one-shot test), lists dropped from 34.9 to 26.4 beams (−8.5 beams, 24% shorter) at 8.8% misses. On development sites, they were also 3.3–8.9 beams shorter than APS and RAPS on two of three site groups.</li>
+        <li><strong>Honest limits from follow-up checks:</strong> when tested on request groups outside the difficulty model (strong signal, off-axis angle, day vs night), difficulty-aware lists did <em>not</em> lower worst-group misses—so that claim was dropped. Separate Mondrian calibration by tower distance cut worst-group misses (16.8–22.7% to 11.0–15.9%) at the cost of ~40-beam lists at 25 sweeps. Most importantly, because the 64-beam codebook is ~4× oversampled, a simple model-free 20-reading search (every 4th beam, then ±2) missed only 0–0.2%, meaning standalone conformal lists do not beat coarse search on readings.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-row" aria-labelledby="beam-status-heading">
+    <h2 class="section-label" id="beam-status-heading">Simulation &amp; next steps</h2>
+    <div class="section-body">
+      <p>A separate Sionna RT ray-tracing digital-twin test on OpenStreetMap geometry failed our pre-registered realism gate (0 of 4 test scenarios reached ≥0.60 agreement within ±2 beams; line-of-sight geometry matched 3 reflections on these short routes). Simulation is kept strictly labelled as a stress test and is never pooled with measured DeepSense data.</p>
+      <p><strong>What’s next:</strong> reframing the manuscript around the cross-site breakdown of borrowed cutoffs and conformal calibration of coarse search, tightening evaluation (stronger ranker, SNR-aware metrics, sequence bootstrap), and running a locked one-shot confirmation on a second unseen campaign (DeepSense 32–34 / College Ave). Manuscript in preparation; public code release pending submission.</p>
+    </div>
+  </section>
+</article>
 {% endblock %}

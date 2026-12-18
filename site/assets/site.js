@@ -29,14 +29,14 @@ if (revealTargets.length && !motionQuery.matches && 'IntersectionObserver' in wi
 const cvPageImage = document.querySelector('#cv-page-image');
 if (cvPageImage) {
   document.querySelector('.cv-page-controls').hidden = false;
-  const pageDescriptions = ['education, conference paper, research experience, Nepal Telecom internship and major project', 'selected engineering projects, coursework, technical skills and certificates'];
+  const pageDescriptions = ['education, conference paper, research experience including conformal mmWave beam prediction and RerankGuard', 'Nepal Telecom internship, SolVote minor project, leadership, skills, certificates and references'];
   document.querySelectorAll('[data-cv-page]').forEach(button => {
     button.addEventListener('click', () => {
       const page = Number(button.dataset.cvPage);
-      cvPageImage.src = `/assets/images/cv-page-${page}.webp?v=20261214`;
+      cvPageImage.src = `/assets/images/cv-page-${page}.webp?v=20261219`;
       cvPageImage.alt = `CV page ${page}: ${pageDescriptions[page - 1]}`;
       document.querySelectorAll('[data-cv-page]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      document.querySelector('[data-cv-status]').textContent = page === 1 ? 'Research & experience' : 'Projects, skills & certificates';
+      document.querySelector('[data-cv-status]').textContent = page === 1 ? 'Research & experience' : 'Internship, projects, skills & references';
     });
   });
 }

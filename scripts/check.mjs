@@ -57,6 +57,9 @@ for (const artifact of [home, research, bib]) {
   assert(artifact.includes('Graph Attention and Double DQN for Vehicular Cellular Handover in a Matched Simulation Study'), 'Missing final paper title');
 }
 assert(home.includes('researchgate.net/profile/Saange-Tamang'), 'Missing ResearchGate profile');
+assert(home.includes('Power-Aware Conformal Risk Control Under Deployment Shift') && research.includes('id="conformal-beam"') && research.includes('coarse-to-fine'), 'Missing ongoing conformal beam study or Week 12 baseline note');
+assert(home.includes('doi.org/10.5281/zenodo.23922329') && research.includes('doi.org/10.5281/zenodo.23922329'), 'Missing Zenodo archive link');
+assert(cv.includes('?v=20261219') && home.includes('?v=20261219'), 'Missing updated CV cache-buster');
 assert(home.includes('79.02%') && !home.includes('First Division') && !home.includes('top of faculty'), 'Unexpected academic claim');
 for (const text of ['Kathmandu Model College', 'Secondary Education Examination (SEE)', 'GPA 3.9', '2018', '2019–2021', 'Paschimanchal Campus']) {
   assert(home.includes(text), 'Missing education detail: ' + text);
