@@ -46,7 +46,7 @@ const home = html.get(join(root, 'index.html'));
 assert(home.includes('Wireless communications') && home.toLowerCase().includes('machine learning'), 'Missing balanced interests');
 assert(home.includes('Electronics, Communication and Information Engineer'), 'Missing engineering identity');
 assert(home.includes('Licensed Engineer') && home.includes('Nepal Engineering Council'), 'Missing professional license');
-assert(home.toLowerCase().includes('wireless communications') && home.includes('5G/6G') && home.toLowerCase().includes('radio access networks'), 'Missing wireless research interests');
+assert(home.toLowerCase().includes('wireless communications') && home.includes('mmWave beam selection') && home.toLowerCase().includes('radio access networks'), 'Missing wireless research interests');
 assert(home.toLowerCase().includes('deep learning') && home.toLowerCase().includes('neural networks') && home.toLowerCase().includes('graph neural networks'), 'Missing AI/ML research interests');
 assert(home.includes('class="social-link"') && home.includes('linkedin.com/in/saange-tamang') && home.includes('github.com/Sange-creator'), 'Missing icon-led social links');
 assert(home.includes('semesters 7–8') && home.includes('Semester 6'), 'Missing corrected project history');

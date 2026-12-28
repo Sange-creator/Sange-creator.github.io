@@ -51,6 +51,7 @@ strong+small,a+small{display:block;margin:0}
 }
 .bio h1 {margin-bottom:10px}
 .bio nav {grid-column:1/-1;margin-top:6px;gap:6px 21px}
+.bio .tagline {color:#39738a;font-weight:600;margin:0 0 12px}
 .story strong {color:#193c55;font-weight:600}
 .bio ~ section {
   margin-top:32px;
