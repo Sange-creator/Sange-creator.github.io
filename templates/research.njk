@@ -128,7 +128,9 @@
     <h2>{{ profile.beamTitle }}</h2>
     <p class="status">{{ profile.beamStatus }}<br><span class="small-note">Measured evaluation on DeepSense 6G (60 GHz, 64-beam codebook) · Dec 2026 – present</span></p>
     <div class="study-summary">
-      <p><strong>Current picture.</strong> On measured DeepSense 6G data, borrowing conformal cutoffs from other sites misses up to 26% of requests at a 10% target, and feature reweighting does not restore the guarantee. Calibrating variable-length, power-aware lists with 9 sweeps at the new site kept a one-shot locked test at <strong>8.8% misses</strong> while shrinking lists from <strong>34.9 to 26.4 beams</strong>. Later stress tests also surfaced key limits—including a 20-reading model-free coarse-to-fine search that hits 0–0.2% misses on this oversampled codebook—so the study is being reframed before confirmation on a second unseen site.</p>
+      <p><strong>Current picture.</strong> The study has moved from beam lists to an adaptive beam search. A neural search is trained in simulated cities. At a new site, 25 full sweeps describe the surroundings and 19 more set the rule for when to stop. On measured data from six DeepSense 6G sites it needed <strong>5.2 of 64 readings</strong> on average, against 6.3 for the best Bayesian search and 7.1 for the best beam list, at a 10% target for missed beams. The list needs only one round of feedback, so it can still be faster.</p>
+      <p><strong>Limits.</strong> All six sites were used earlier in the project, so this is exploratory. The target holds on average when drives are mixed at random. In recorded time order the search kept it at two of six sites, and at four with one new sweep per passing vehicle. In simulated cities with 256 beams it had no clear advantage at 1 dB reading noise.</p>
+      <p class="small-note">The sections below describe the earlier stage of the study, on beam lists.</p>
     </div>
   </header>
 
@@ -146,7 +148,7 @@
       <p>All measured splits group scenarios sharing a base station into a single site, use calibrated GPS where available (scenarios 3, 4, 8, 9), and hold out whole driving sequences. Every experiment protocol was written before running.</p>
       <section class="table-wrap" aria-label="DeepSense 6G conformal beam-list results" tabindex="0">
         <table>
-          <caption>Selected measured results (10% target miss rate; miss = no beam within 1 dB of best).</caption>
+          <caption>Earlier stage, beam lists: selected measured results (10% target miss rate; miss = no beam within 1 dB of best).</caption>
           <thead><tr><th scope="col">Experiment / site</th><th scope="col">Method (setup sweeps)</th><th scope="col">Miss rate</th><th scope="col">Readings / req</th></tr></thead>
           <tbody>
             <tr><th scope="row">Locked site 8/9<br><span class="small-note">Pre-registered, one shot</span></th><td>Top 8 fixed (6 fit)</td><td class="num">39.1%</td><td class="num">8.0</td></tr>

@@ -33,7 +33,9 @@
   {{ heading('Ongoing research', 'M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1 M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z') }}
   <h3><a href="/research/#conformal-beam">{{ profile.beamTitle }}</a></h3>
   <p><small>{{ profile.beamStatus }} · Dec 2026 – present</small></p>
-  <p>I’m studying how to guarantee the miss rate of variable-length 60 GHz mmWave beam lists when moving to an unseen base station with only a few full 64-beam sweeps. On measured DeepSense 6G data, cutoffs borrowed from other sites miss up to 26% of requests at a 10% target (and feature reweighting does not restore the guarantee), while site-calibrated difficulty-aware lists held 8.8% misses with 26.4 vs 34.9 beams on a locked held-out site. Follow-up ablations also surfaced honest limits: per-group reliability costs ~40-beam lists, and a model-free 20-reading coarse-to-fine search beats raw conformal lists on this oversampled codebook—guiding how the paper is being reframed.</p>
+  <p>A mmWave base station has to find a good beam for each user, and trying all 64 beams is slow. I train a beam search in simulated cities, then use a small set of measurements at the new site to decide when it should stop.</p>
+  <p>On measured 60 GHz data from six sites, the search needed 5.2 of 64 beam readings on average, 18% fewer than the best Bayesian search I compared it with, at the same 10% target for missed beams.</p>
+  <p>These results are exploratory: the sites were also used earlier in the project. When I replayed the recordings in time order, the search missed its target at most sites. Keeping it reliable as conditions change is the open problem I am working on.</p>
   <div class="inline-links"><a href="/research/#conformal-beam">Study details and limits</a></div>
 </section>
 <section>
