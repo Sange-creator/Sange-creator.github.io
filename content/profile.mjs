@@ -14,7 +14,7 @@ export const profile = {
   paperCitationNote: 'Accepted and presented at the 19th IOE Graduate Conference. Proceedings citation pending.',
   beamTitle: 'Power-Aware Conformal Risk Control Under Deployment Shift',
   beamStatus: 'Ongoing · Manuscript in preparation (target: ICTP 2027)',
-  updated: 'December 19, 2026',
+  updated: 'December 28, 2026',
   education: [
     { heading: 'Paschimanchal Campus · Institute of Engineering', qualification: 'B.E. in Electronics, Communication and Information Engineering', institutionNote: 'Tribhuvan University · Pokhara, Nepal', period: '2022–2026', result: '79.02%' },
     { heading: 'Kathmandu Model College', qualification: 'Higher Secondary Education (+2)', institutionNote: '', period: '2019–2021', result: 'GPA 3.53' },

@@ -1,5 +1,7 @@
 ## Current published academic CV
 
+The published academic PDF was replaced on 28 December 2026 with the two-page `CV_Saange_Tamang.pdf` from the Professor folder. Its editable source is `CV_Saange_Tamang.docx` in the same folder. The paragraph below describes an earlier replacement.
+
 The published academic PDF was replaced on 14 December 2026 with the two-page `CV_Saange.pdf` from the Professor folder. It includes six course completions, including MATLAB Onramp and Structuring Machine Learning Projects. The skills list names MATLAB without a qualifier. The site provides previews of both pages and direct PDF open/download links. Earlier HTML and LaTeX versions below are archived sources and must not overwrite this PDF.
 
 The LaTeX files and build instructions below describe earlier CV versions. Do not overwrite the current academic PDF with the earlier two-page LaTeX build.
