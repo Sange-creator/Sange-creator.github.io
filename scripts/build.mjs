@@ -22,12 +22,11 @@ for (const file of await readdir(imageDir)) {
 }
 const fontDir = join(dist, 'assets/fonts');
 await mkdir(fontDir, { recursive: true });
-for (const family of ['source-serif-4', 'source-sans-3']) {
-  for (const weight of [400, 600]) {
-    const file = family + '-latin-' + weight + '-normal.woff2';
-    await cp(join(root, 'node_modules/@fontsource', family, 'files', file), join(fontDir, file));
-  }
-  await cp(join(root, 'node_modules/@fontsource', family, 'LICENSE'), join(fontDir, family + '-LICENSE.txt'));
+for (const family of ['public-sans', 'newsreader']) {
+  const directory = join(root, 'node_modules/@fontsource-variable', family);
+  const file = family + '-latin-wght-normal.woff2';
+  await cp(join(directory, 'files', file), join(fontDir, file));
+  await cp(join(directory, 'LICENSE'), join(fontDir, family + '-LICENSE.txt'));
 }
 const env = nunjucks.configure(join(root, 'templates'), { autoescape: true, throwOnUndefined: true });
 const citation = `@unpublished{tamang2026handover,
@@ -55,6 +54,6 @@ await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' +
 const urls = pages.filter(p => p.nav).map(p => '  <url><loc>' + profile.url + p.path + '</loc></url>').join('\n');
 await writeFile(join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n');
 await writeFile(join(dist, 'assets/documents/handover-study.bib'), citation);
-const socialSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#fcfbf8"/><rect x="84" y="84" width="5" height="72" fill="#4f685a"/><text x="118" y="132" font-family="Arial,sans-serif" font-size="23" letter-spacing="3" fill="#4f685a">LICENSED ENGINEER · TRIBHUVAN UNIVERSITY</text><text x="84" y="280" font-family="Georgia,serif" font-size="78" fill="#26312c">Saange Tamang</text><text x="84" y="366" font-family="Arial,sans-serif" font-size="31" fill="#4f685a">Electronics, Communication &amp; Information Engineering</text><path d="M84 442H1116" stroke="#e1e2da"/><text x="84" y="512" font-family="Arial,sans-serif" font-size="26" fill="#66716a">Wireless communications · Radio access networks · AI/ML</text></svg>';
+const socialSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#ffffff"/><rect x="84" y="84" width="5" height="72" fill="#883a35"/><text x="118" y="132" font-family="Arial,sans-serif" font-size="23" letter-spacing="3" fill="#883a35">REGISTERED ENGINEER · TRIBHUVAN UNIVERSITY</text><text x="84" y="280" font-family="Georgia,serif" font-size="78" fill="#27231f">Saange Tamang</text><text x="84" y="366" font-family="Arial,sans-serif" font-size="31" fill="#883a35">Electronics, Communication &amp; Information Engineering</text><path d="M84 442H1116" stroke="#dedad3"/><text x="84" y="512" font-family="Arial,sans-serif" font-size="26" fill="#665f58">Wireless communications · Radio access networks · AI/ML</text></svg>';
 await sharp(Buffer.from(socialSvg)).png().toFile(join(dist, 'assets/images/social-preview.png'));
 console.log('Built ' + pages.length + ' static pages, optimized figures, local fonts, sitemap, and citation.');

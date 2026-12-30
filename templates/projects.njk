@@ -1,29 +1,28 @@
 {% extends 'layout.njk' %}
 {% block content %}
-<div class="page-heading"><h1>Projects</h1><p class="small-note">See <a href="/research/">Research</a> for the accepted handover conference paper and the <a href="/research/#conformal-beam">ongoing mmWave conformal risk control study</a>.</p></div>
-<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">Major project</a><a href="#solvote">SolVote</a><a href="#rerankguard">RerankGuard</a><a href="#front-desk">AI front desk</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Clipper</a><a href="#clipboard-history">macOS app</a></nav>
+<div class="page-heading"><h1>Projects</h1></div>
+<nav class="project-toc" aria-label="Projects on this page"><a href="#major-project">LTE handover</a><a href="#solvote">SolVote</a><a href="#rerankguard">RerankGuard</a><a href="#front-desk">AI front desk</a><a href="#jamjamnepal">Tourism app</a><a href="#computer-networks">Networking labs</a><a href="#clipper">Clipper</a><a href="#clipboard-history">macOS app</a></nav>
 
 <article class="project-block" id="major-project">
   <h2>GNN-DQN Handover Optimization &amp; Load Balancing</h2>
-  <p class="project-meta">Undergraduate major project · One year, semesters 7–8 · 2025–2026</p>
-  <p><strong>The problem:</strong> a moving user needs a reliable serving cell, but switching too often adds disruption and choosing by signal alone can overlook cell load. My <a href="/#experience">Nepal Telecom internship</a> helped motivate this project. Engineers explained how vehicle-mounted base stations add temporary capacity during festival traffic surges. It gave our team a practical reason to study how LTE networks distribute demand across cells.</p>
-  <p>We investigated how an LTE network can choose a serving cell while accounting for both user mobility and cell load. The project combined graph-based reinforcement learning with a speed- and cell-load gate that selected between learned handover control and a rule-based fallback. The design explored when the learned policy should guide a decision and when to use the conventional fallback.</p>
-  <p>This was a four-person team project, supervised by Asst. Prof. Hom Nath Tiwari. The work evaluated handover and load balancing in simulation; Project II received 97/100.</p>
-  <div class="project-columns">
-    <div><h3>Wireless perspective</h3><p>Represent mobility, signal conditions and cell load; use the speed/load gate to decide when learned control or the conventional fallback should guide handover.</p></div>
-    <div><h3>Learning perspective</h3><p>Combine graph representations and attention with deep reinforcement learning, then examine handover behavior and load balancing against configured conventional controllers.</p></div>
-  </div>
-  <p><strong>My contribution:</strong> coding, evaluation, validation and analysis across the team project. In the subsequent conference study, I built the Python LTE simulator, designed and trained the PyTorch graph-attention dueling Double-DQN controller, and ran the matched evaluation. This brought together wireless modeling, ML implementation and experimental analysis.</p>
-  <div class="notebook"><p><strong>From project to paper.</strong> We subsequently revised the broader major-project work into a two-author conference study focused on handover optimization. Its evaluation and reported results are presented separately on the research page.</p></div>
-  <div class="inline-links"><a href="https://github.com/Sange-creator/GNN-DQN-Handover-LoadBalancing">Project repository and report</a><a href="/research/">Conference study</a></div>
+  <p class="project-meta">Undergraduate major project · 2025–2026</p>
+  <h3>Why did calls break up on the highway?</h3>
+  <p>A scholarship took me from Kathmandu to Pokhara to study engineering. On trips home along the Prithvi Highway, my phone would still show 3G as the caller’s voice broke up. A friend and I began looking into possible causes. Hills can leave gaps in coverage, and reflected signals can interfere with one another through multipath fading. We focused on a problem called cell stickiness, where a phone stays connected to a weakening cell even when a neighboring cell offers a better signal.</p>
+  <p>During festivals in Pokhara’s Lakeside district, I noticed a different problem. My phone showed a strong signal, yet data slowed to a crawl. At <a href="/#experience">Nepal Telecom</a>, I learned how a crowded cell’s limited capacity gets divided among users. We began asking when the network should move a user to a less crowded cell.</p>
+  <h3>What we could measure</h3>
+  <p>Without a dedicated LTE testbed, we mounted a Poco X3 on a motorcycle and recorded three routes around Pokhara. Once a second, <a href="https://github.com/Sange-creator/GNN-DQN-Handover-LoadBalancing/blob/HEAD/Final_Report_v2.tex#L683">G-NetTrack Pro v22.9</a> logged our position, the serving cell and signal readings from nearby cells. We could see when the phone switched cells. A single handset could only give us an indirect estimate of how busy each cell was.</p>
+  <h3>How we tested our approach</h3>
+  <p>After reviewing the literature, our four-person team combined a graph neural network (GNN) to represent relationships between cells with a deep Q-network (DQN) to learn when to stay or switch. We evaluated handover and load balancing in simulation under the supervision of Asst. Prof. Hom Nath Tiwari.</p>
+  <p>I implemented the logic that used vehicle speed and cell load to choose between the learned controller and a conventional handover rule. I also helped validate the simulator and analyzed how traffic shifted between cells. We earned 97/100 for Project II.</p>
+  <div class="notebook"><p><strong>From project to paper.</strong> Sulav Kandel and I narrowed the study to handover decisions. I built the Python LTE simulator, trained the graph-attention Double DQN in PyTorch and ran the comparisons. We presented our <a href="/research/#handover-paper">simulation study</a> at the <cite>{{ profile.paperVenue }}</cite>.</p></div>
+  <div class="inline-links"><a href="https://github.com/Sange-creator/GNN-DQN-Handover-LoadBalancing">Project repository and report</a><a href="/research/#handover-paper">Conference study</a></div>
 </article>
 
 <article class="project-block" id="solvote">
   <h2>SolVote</h2>
   <p class="project-meta">Undergraduate minor project · Semester 6 · February–August 2025</p>
-  <p>A collaborative electronic-voting and token-distribution prototype covering three stages: voter and candidate registration, Solana-based voting-token issuance, and digital ballot casting.</p>
-  <p>The implementation brings together React and TypeScript interfaces, Node.js/Express services, MongoDB data models, and Solana Web3.js. I contributed to the project’s coding and evaluation within the team.</p>
-  <p>The team prototyped voter identification with Raspberry Pi, RFID cards, an MFRC522 reader, and a fingerprint scanner. My software work included registration and token issuance.</p>
+  <p>I led the team and worked on voter and candidate registration, MongoDB records and the software that issued voting tokens on Solana. We built the interface in React and TypeScript and the API in Node.js and Express.</p>
+  <p>For the hardware prototype, we used a Raspberry Pi, an MFRC522 RFID reader and a fingerprint scanner to explore how to verify voters before issuing a ballot.</p>
   <div class="inline-links"><a href="https://github.com/Sange-creator/Project-Solvote">Project repository</a></div>
 </article>
 
@@ -82,5 +81,5 @@
   <p class="small-note">Local text storage, with pause-capture and clear-history controls.</p>
   <div class="inline-links"><a href="https://github.com/Sange-creator/ClipboardHistory">Source and build instructions</a></div>
 </article>
-<section class="closing"><h2>What I want to explore next</h2><p>I’m interested in 5G/6G networks, network optimization, and AI/ML applications beyond communications. I want to build on these projects through more careful experiments, stronger technical foundations, and collaboration with researchers.</p><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></section>
+<p class="closing"><a href="mailto:{{ profile.email }}">Contact me about these projects</a></p>
 {% endblock %}

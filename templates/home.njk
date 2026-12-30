@@ -1,60 +1,110 @@
 {% extends 'layout.njk' %}
 {% block content %}
-{% macro heading(title, path) %}
-<h2><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="{{ path }}"/></svg>{{ title }}</h2>
-{% endmacro %}
 <div class="bio">
-  <img src="/assets/images/saange-tamang.webp" width="400" height="400" alt="Portrait of Saange Tamang">
   <h1>{{ profile.name }}</h1>
+  <p class="tagline">Wireless Communications · RF&nbsp;Systems · Machine Learning</p>
   <div class="story">
-    <p class="tagline">Wireless Communications · RF Systems · Machine Learning</p>
-    <p>I am an Electronics, Communication and Information Engineering graduate from Tribhuvan University, Nepal. My research investigates how wireless systems can make reliable decisions under mobility, measurement uncertainty and changing radio environments.</p>
-    <p>My undergraduate research focused on graph-based reinforcement learning for cellular handover and load balancing. During my internship at Nepal Telecom, I participated in LTE field measurements and explored practical challenges in radio access networks.</p>
-    <p>I am currently investigating measurement-efficient mmWave beam selection and the reliability of learning-based methods under deployment shift.</p>
-    <p>I am seeking funded MS and PhD research opportunities beginning <strong>Fall 2027</strong>.</p>
+    <p>I study how machine learning can improve mobility management in cellular networks. I earned my B.E. in Electronics, Communication and Information Engineering from Tribhuvan University, Nepal.</p>
+    <p>During my internship at <a href="#experience">Nepal Telecom</a>, I measured LTE coverage along three routes in Pokhara. I observed delayed handovers and frequent switching between neighboring cells. This fieldwork shaped my research on <a href="/projects/#major-project">handover and load balancing</a> using graph neural networks and reinforcement learning.</p>
+    <p>My current work focuses on <a href="/research/#conformal-beam">mmWave beam selection</a>. I investigate how many measurements a base station needs to reliably identify a strong beam at a new site.</p>
+    <p>I am seeking funded MS or PhD positions for <strong>Fall 2027</strong> or <strong>Spring 2028</strong>.</p>
+    <p class="engineer-credential">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 19 6v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>
+        <path d="m8.5 12 2.4 2.4 4.6-4.7"/>
+      </svg>
+      <span><a href="https://nec.gov.np/registration/103858?programName=Electronics%2C%20Communication%20%26%20Information%20Engineering">Registered Engineer, Nepal Engineering Council (NEC)</a></span>
+    </p>
   </div>
+<aside class="portrait" aria-label="Portrait and contact links">
+  <img src="/assets/images/saange-tamang.webp" width="400" height="400" alt="Portrait of Saange Tamang">
   <nav aria-label="Contact and profiles">
     <a href="mailto:{{ profile.email }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Email"></use></svg>Email</a>
     <a class="social-link" href="{{ profile.github }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Github"></use></svg>GitHub</a>
     <a class="social-link" href="{{ profile.linkedin }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Linkedin"></use></svg>LinkedIn</a>
     <a class="social-link" href="{{ profile.researchgate }}"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Researchgate"></use></svg>ResearchGate</a>
-    <a href="/cv/"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#View"></use></svg>View CV</a>
-    <a href="/assets/documents/Saange_Tamang_Academic_CV.pdf?v=20261228" download="Saange_Tamang_Academic_CV.pdf"><svg aria-hidden="true" width="18" height="18"><use href="/assets/icons.svg#Download"></use></svg>Download CV</a>
   </nav>
+</aside>
 </div>
-<section>
-  {{ heading('Conference paper', 'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h5') }}
-  <h3><a href="/research/">{{ profile.paperTitle }}</a></h3>
-  <p>Saange Tamang and Sulav Kandel<br><small>{{ profile.paperStatus }}</small></p>
-  <p>As first author, I built a Python LTE simulator and trained a controller in PyTorch that combines graph neural networks with reinforcement learning to decide when a moving device should switch cells. Across 639 held-out Kathmandu simulations, the three trained policies delivered 8.86–9.99% higher aggregate throughput and 36.1–53.0% fewer handovers per hour than the A3-style baseline. The tradeoff was a higher share of handovers followed by less than five seconds in the new cell.</p>
+<section id="research-interests">
+  <h2>Research interests</h2>
+  <div class="section-content">
+  <ul class="interest-links">
+    <li><a href="/research/#interest-ai-native">AI for wireless networks</a></li>
+    <li><a href="/research/#interest-mobility">Mobility and load balancing</a></li>
+    <li><a href="/research/#interest-open-ran">Open RAN and network control</a></li>
+    <li><a href="/research/#interest-resilience">Wireless network resilience</a></li>
+    <li><a href="/research/#interest-next-generation">5G-Advanced and 6G</a></li>
+    <li><a href="/research/#interest-optical">Optical and wireless systems</a></li>
+  </ul>
+  </div>
+</section>
+<section id="education">
+  <h2>Education</h2>
+  <div class="section-content">
+  {% for e in profile.educationTimeline | reverse %}
+  {% if loop.index == 2 %}<details><summary>Earlier education</summary>{% endif %}
+  <div class="timeline-entry"><strong>{{ e.heading }}</strong> <small>{{ e.period }}</small><span>{% if e.institution %}{{ e.institution }} · {% endif %}{{ e.result }}</span></div>
+  {% if loop.first %}<p class="meta">Discrete Structure 95/100 · Computer Network 86/100 · Project II 97/100</p>{% endif %}
+  {% endfor %}
+  </details>
+  </div>
+</section>
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="section-content">
+  <article class="experience-entry">
+    <p class="experience-date"><time datetime="2026-01-12">12 Jan</time>–<time datetime="2026-03-27">27 Mar 2026</time><br>Pokhara, Nepal</p>
+    <div class="experience-content">
+    <h3>Engineering Intern</h3>
+    <p class="experience-employer"><em>Nepal Telecom (NTC)</em></p>
+    <p>My rotation at Nepal’s state-owned telecommunications operator covered radio access networks, transport and core network operations.</p>
+    <ul class="experience-work">
+      <li><strong>LTE field measurements.</strong> Recorded reference signal received power (RSRP), reference signal received quality (RSRQ) and serving-cell transitions during LTE drive tests.</li>
+      <li><strong>Site maintenance.</strong> Joined a tower maintenance visit and observed antenna configuration and alarm handling at the Network Operations Centre.</li>
+      <li><strong>Network topology and operations.</strong> Traced fiber connections from the central office to subscribers, modeled a hybrid mesh in Cisco Packet Tracer and examined traffic in Wireshark.</li>
+    </ul>
+    <p class="field-note">I learned how engineers use mobile base stations to handle festival crowds in Pokhara. Their experience helped me connect strong reception and slow data rates to the way a busy cell shares capacity among users.</p>
+    </div>
+  </article>
+  </div>
+</section>
+<section id="publication">
+  <h2>Conference paper</h2>
+  <div class="section-content">
+  <h3><a href="/research/#handover-paper">{{ profile.paperTitle }}</a></h3>
+  <p class="paper-byline"><strong>{{ profile.name }}</strong> and Sulav Kandel<br><cite>{{ profile.paperVenue }}</cite> · <small>{{ profile.paperStatus }}</small></p>
+  <p>Across 639 held-out Kathmandu simulations, our three policies increased aggregate throughput by 8.86–9.99% and reduced handovers per hour by 36.1–53.0% relative to the A3-style baseline. Short cell stays became more frequent.</p>
   <div class="inline-links"><a href="/assets/documents/handover-study.pdf">Paper (PDF)</a><a href="{{ profile.code }}">Code</a><a href="{{ profile.zenodo }}">Zenodo</a><a href="/assets/documents/handover-study.bib">BibTeX</a></div>
+  </div>
 </section>
 <section id="ongoing-research">
-  {{ heading('Ongoing research', 'M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1 M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z') }}
+  <h2>Ongoing research</h2>
+  <div class="section-content">
   <h3><a href="/research/#conformal-beam">{{ profile.beamTitle }}</a></h3>
-  <p><small>{{ profile.beamStatus }} · Dec 2026 – present</small></p>
-  <p>A mmWave base station has to find a good beam for each user, and trying all 64 beams is slow. I train a beam search in simulated cities, then use a small set of measurements at the new site to decide when it should stop.</p>
-  <p>On measured 60 GHz data from six sites, the search needed 5.2 of 64 beam readings on average, 18% fewer than the best Bayesian search I compared it with, at the same 10% target for missed beams.</p>
-  <p>These results are exploratory: the sites were also used earlier in the project. When I replayed the recordings in time order, the search missed its target at most sites. Keeping it reliable as conditions change is the open problem I am working on.</p>
+  <p><small>{{ profile.beamStatus }} · September 2026</small></p>
+  <p>I train a neural network in simulated cities to decide which beams to measure and when to stop. In exploratory tests at six measured sites, the search averaged 5.2 of 64 readings. When I replayed drives in chronological order, it met the 10% miss-rate target at two sites.</p>
   <div class="inline-links"><a href="/research/#conformal-beam">Study details and limits</a></div>
+  </div>
 </section>
-<section>
-  {{ heading('Selected projects', 'M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10H2z M2 10h20') }}
+<section id="selected-projects">
+  <h2>Selected projects</h2>
+  <div class="section-content">
   <div class="project-index">
     <article>
       <h3><a href="/projects/#major-project">LTE handover optimization and load balancing</a></h3>
       <small>Major project · Wireless communications · semesters 7–8 · 2025–2026</small>
-      <p>Our four-person team studied how an LTE network should choose a serving cell when the strongest signal comes from a busy tower. I implemented the logic that uses vehicle speed and cell load to choose between a trained controller and a conventional rule. I also helped validate the simulator and analyze how traffic shifted between cells. This work led to our conference paper.</p>
+      <p>I used vehicle speed and cell load to select between a learned handover policy and a conventional rule.</p>
     </article>
     <article>
       <h3><a href="/projects/#solvote">SolVote — electronic voting prototype</a></h3>
       <small>Minor project · Semester 6 · February–August 2025</small>
-      <p>Our team connected a Raspberry Pi, an RFID reader and a fingerprint scanner to a web voting application. I worked on voter and candidate registration and the software that issued voting tokens on Solana. My part of the project linked the voter records in MongoDB to the hardware verification process and the digital ballot.</p>
+      <p>I developed voter and candidate registration features and worked on voting-token issuance using Solana.</p>
     </article>
     <article>
       <h3><a href="/projects/#rerankguard">RerankGuard — selective reranking for search</a></h3>
       <small>Independent research · Information retrieval and deep learning</small>
-      <p>A search model can push useful results down the list when it reorders them. I built RerankGuard to estimate that risk before deciding which queries to rerank. I tested it against a model that considered only the potential gain. Across 1,271 held-out queries, RerankGuard reduced the average share of queries with worse results by 0.81 percentage points at the same 25% reranking budget. The difference in overall ranking quality was inconclusive.</p>
+      <p>I studied whether predicting the risk of worsening search results could help decide which queries to rerank.</p>
     </article>
     <details><summary>More projects</summary>
       <p><a href="/projects/#front-desk">AI front desk</a></p>
@@ -64,19 +114,45 @@
       <p><a href="/projects/#clipboard-history">Clipboard History for macOS</a></p>
     </details>
   </div>
+  </div>
 </section>
-<section id="experience">
-  {{ heading('Experience', 'M3 7h18v13H3z M8 7V4h8v3 M3 11q9 4 18 0 M12 12v3') }}
-  <strong>Engineering intern, Nepal Telecom</strong> <small>Pokhara · Jan–Mar 2026</small>
-  <p>I joined an LTE drive test and a cell tower maintenance visit. I also modeled a network in Cisco Packet Tracer and learned how engineers investigate faults at the network operations center.</p>
+<section id="leadership">
+  <h2>Outreach and leadership</h2>
+  <div class="section-content">
+  <div class="project-index">
+    <article>
+      <h3>Nepal Telecom anniversary event</h3>
+      <p class="meta">Public outreach · Pokhara, 2026</p>
+      <p>I represented Nepal Telecom at its anniversary event, answering customers’ questions about fixed and mobile services, including 4G and 5G.</p>
+    </article>
+    <article>
+      <h3>Undergraduate project leadership</h3>
+      <p class="meta">Tribhuvan University · 2025–2026</p>
+      <p>I led the four-person <a href="/projects/#major-project">LTE project</a> and the <a href="/projects/#solvote">SolVote</a> team. For the subsequent <a href="/research/#handover-paper">conference paper</a> with Sulav Kandel, I led implementation and evaluation.</p>
+    </article>
+  </div>
+  </div>
 </section>
-<section id="education">
-  {{ heading('Education', 'M1 9l11-5 11 5-11 5z M5 11v6q7 5 14 0v-6 M22 10v7') }}
-  {% for e in profile.educationTimeline | reverse %}
-  {% if loop.index == 2 %}<details><summary>Earlier education</summary>{% endif %}
-  <div class="timeline-entry"><strong>{{ e.heading }}</strong> <small>{{ e.period }}</small><br>{% if e.institution %}{{ e.institution }} · {% endif %}{{ e.result }}</div>
-  {% endfor %}
-  </details>
-  <p><small>{{ profile.license }}</small></p>
+<section id="skills">
+  <h2>Technical skills</h2>
+  <div class="section-content">
+  <dl class="skill-list">
+    <div><dt>Wireless and networking</dt><dd>LTE mobility and drive-test analysis, GPON/FTTH, Sionna ray tracing, Cisco Packet Tracer, Wireshark</dd></div>
+    <div><dt>Machine learning</dt><dd>Graph neural networks, deep reinforcement learning, conformal risk control, Bayesian optimization</dd></div>
+    <div><dt>Research computing</dt><dd>Python, PyTorch, NumPy, MATLAB, Slurm, Git, LaTeX</dd></div>
+  </dl>
+  </div>
+</section>
+<section id="learning">
+  <h2>Selected coursework</h2>
+  <div class="section-content">
+  <ul class="course-list">
+    {% for course in profile.courses %}
+    <li><a href="{{ course.url }}">{{ course.title }}</a><br><small>{{ course.issuer }} · {{ course.date }}</small></li>
+    {% endfor %}
+  </ul>
+  <h3>Further interests</h3>
+  <p>I am interested in spectrum allocation and interference management in 6G networks. Beyond wireless communications, I want to explore machine learning for low-power chip design, semiconductor defect detection and wearable health monitoring.</p>
+  </div>
 </section>
 {% endblock %}

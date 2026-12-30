@@ -2,14 +2,25 @@
 {% block content %}
 <div class="page-heading">
   <h1>Research</h1>
-  <p>My research connects cellular mobility management and uncertainty-aware mmWave beam prediction with machine learning.</p>
+  <p>{{ profile.researchOverview }}</p>
 </div>
-<nav class="project-toc" aria-label="Research studies on this page"><a href="#handover-paper">Conference paper: handover RL</a><a href="#conformal-beam">Ongoing: mmWave conformal risk control</a></nav>
-<article id="handover-paper">
+<nav class="project-toc" aria-label="Research studies on this page"><a href="#research-interests">Research interests</a><a href="#handover-paper">LTE handover paper</a><a href="#conformal-beam">Ongoing mmWave study</a></nav>
+<section id="research-interests">
+  <h2>Research interests</h2>
+  <ol class="interest-list">
+    {% for interest in profile.interests %}
+    <li id="interest-{{ interest.id }}">
+      <h3>{{ interest.title }}</h3>
+      <p>{{ interest.description }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+<article class="project-block" id="handover-paper">
   <header class="paper-header">
     <h2>{{ profile.paperTitle }}</h2>
-    <p class="authors"><strong>Saange Tamang</strong> (first author), Sulav Kandel (co-author)<br><span class="small-note">Paschimanchal Campus, Institute of Engineering, Tribhuvan University</span></p>
-    <p class="status">{{ profile.paperStatus }}<br><span class="small-note">Proceedings citation pending.</span></p>
+    <p class="authors"><strong>{{ profile.name }}</strong> and Sulav Kandel<br><span class="small-note">Paschimanchal Campus, Institute of Engineering, Tribhuvan University</span></p>
+    <p class="paper-byline"><cite>{{ profile.paperVenue }}</cite><br><small>{{ profile.paperStatus }}. Proceedings citation pending.</small></p>
     <div class="inline-links">
       <a href="/assets/documents/handover-study.pdf">Read paper <span class="small-note">(PDF)</span></a>
       <a href="{{ profile.code }}">Research code</a>
@@ -24,7 +35,7 @@
   </header>
 
   <section class="section-row" aria-labelledby="question-heading">
-    <h2 class="section-label" id="question-heading">The question</h2>
+    <h3 class="section-label" id="question-heading">The question</h3>
     <div class="section-body">
       <p>As a phone travels, the strongest nearby cell and the traffic on each cell change. Switching too often can interrupt service; staying with a weak or congested cell can reduce data delivery.</p>
       <p>We investigated whether a learned serving-cell controller could improve that balance relative to a configured LTE Event A3-style reference. The study measures service quality and switching behavior together.</p>
@@ -32,7 +43,7 @@
   </section>
 
   <section class="section-row" aria-labelledby="contribution-heading">
-    <h2 class="section-label" id="contribution-heading">My contribution</h2>
+    <h3 class="section-label" id="contribution-heading">My contribution</h3>
     <div class="section-body">
       <p>I led the technical work for the two-author conference study, from implementation and training through evaluation and analysis. Sulav Kandel collected field observations to motivate the study, extracted site locations, and cross-checked coordinates against OpenStreetMap. We shared the manuscript writing and revision equally.</p>
       <dl class="contribution-list">
@@ -46,7 +57,7 @@
   </section>
 
   <section class="section-row" aria-labelledby="method-heading">
-    <h2 class="section-label" id="method-heading">Method</h2>
+    <h3 class="section-label" id="method-heading">Method</h3>
     <div class="section-body">
       <p>We represented 46 cells as a proximity graph, with 15 features per cell describing simulated signal, load, mobility, and recent connection history. A graph-attention encoder and dueling Double-DQN model selected among feasible serving-cell actions.</p>
       <p>Three frozen trained policies were evaluated against the same configured A3-style controller. Within each comparison, the external route, radio, and traffic conditions were matched.</p>
@@ -58,7 +69,7 @@
   </section>
 
   <section class="section-row" aria-labelledby="evaluation-heading">
-    <h2 class="section-label" id="evaluation-heading">Evaluation</h2>
+    <h3 class="section-label" id="evaluation-heading">Evaluation</h3>
     <div class="section-body">
       <p>The main evaluation covered <strong>639 reserved Kathmandu-area cases</strong> and <strong>540 Pokhara route–layout–condition groups</strong>. The transfer groups combine 60 routes, three synthetic cell layouts, and three condition pairs.</p>
       <p>We assessed aggregate throughput, handovers, ping-pongs, weak-service time, and short completed cell stays. Paired 95% cluster-bootstrap intervals used 2,000 resamples, grouping by origin–destination pair or route.</p>
@@ -70,7 +81,7 @@
   </section>
 
   <section class="section-row" aria-labelledby="findings-heading">
-    <h2 class="section-label" id="findings-heading">Findings</h2>
+    <h3 class="section-label" id="findings-heading">Findings</h3>
     <div class="section-body">
       <section class="table-wrap" aria-label="Reported simulation outcomes" tabindex="0">
         <table>
@@ -91,20 +102,21 @@
   </section>
 
   <section class="section-row" aria-labelledby="limits-heading">
-    <h2 class="section-label" id="limits-heading">Code, data &amp; limits</h2>
+    <h3 class="section-label" id="limits-heading">Code, data &amp; limits</h3>
     <div class="section-body">
       <p>Nepal Telecom drive-test logs were unavailable for research use. The highway dashboard observations helped motivate the study. Kathmandu used mapped cell-site locations and Pokhara used synthetic cell layouts. Both evaluations used real road geometry with simulated radio and traffic.</p>
-      <p>These are simulation findings. The study uses simplified radio and resource-sharing models, three training seeds, some shared roads between training and reserved routes, and simulator-provided information. Pokhara uses real road geometry with synthetic cell layouts.</p>
+      <p>These are simulation findings. The study uses simplified radio and resource-sharing models, three training seeds, some shared roads between training and reserved routes, and simulator-provided information.</p>
       <p>The comparison does not establish live-network performance or isolate the benefit of graph attention. A later-added load-aware rule is an exploratory diagnostic, separate from the main configured reference comparison.</p>
       <p>The public repository contains code, configurations, numerical checks, and the manuscript. Full reproduction of the reported results additionally requires route/layout inputs, frozen checkpoints, and complete case records that are outside the public release.</p>
       <div class="inline-links"><a href="{{ profile.code }}/blob/main/docs/RESULTS.md">Results and limitations</a><a href="{{ profile.code }}/blob/main/docs/DATA_AND_REPRODUCIBILITY.md">Data and reproduction details</a><a href="{{ profile.code }}/blob/main/docs/ARCHITECTURE.md">Implementation guide</a><a href="{{ profile.code }}/blob/main/tests/test_core.py">Public code checks</a></div>
-      <h3 id="public-checks">Run a synthetic handover demo</h3>
+      <details><summary id="public-checks">Synthetic demo and code checks</summary>
       <p>The <a href="{{ profile.code }}#run-the-synthetic-handover-demo">public CPU demo</a> replays a generated three-cell route with A3-style, immediate-signal, and load-aware rules. It prints throughput, handovers, and ping-pongs in a CSV table.</p>
       <pre><code>python examples/synthetic_handover.py</code></pre>
-      <h3>Run the public code checks</h3>
+      <h4>Public code checks</h4>
       <p>The public repository includes numerical checks covering the controller, simulator, and baseline behavior. After <a href="{{ profile.code }}#install">installing the package</a>, run this from the repository root:</p>
       <pre><code>python -m unittest discover -s tests -p 'test_core.py' -v</code></pre>
       <p class="small-note">These checks exercise the implementation with small inputs. Reproducing the paper’s reported results requires the additional experiment assets listed above.</p>
+      </details>
       <details class="citation">
         <summary>Citation</summary>
         <pre><code id="bibtex">{{ citation }}</code></pre>
@@ -126,16 +138,16 @@
 <article class="project-block" id="conformal-beam">
   <header class="paper-header">
     <h2>{{ profile.beamTitle }}</h2>
-    <p class="status">{{ profile.beamStatus }}<br><span class="small-note">Measured evaluation on DeepSense 6G (60 GHz, 64-beam codebook) · Dec 2026 – present</span></p>
+    <p class="status">{{ profile.beamStatus }}<br><span class="small-note">Measured evaluation on DeepSense 6G (60 GHz, 64-beam codebook) · September 2026</span></p>
     <div class="study-summary">
-      <p><strong>Current picture.</strong> The study has moved from beam lists to an adaptive beam search. A neural search is trained in simulated cities. At a new site, 25 full sweeps describe the surroundings and 19 more set the rule for when to stop. On measured data from six DeepSense 6G sites it needed <strong>5.2 of 64 readings</strong> on average, against 6.3 for the best Bayesian search and 7.1 for the best beam list, at a 10% target for missed beams. The list needs only one round of feedback, so it can still be faster.</p>
+      <p>I trained a neural network in simulated cities to select beams and estimate when to stop searching. At a new site, 25 full sweeps describe the surroundings and 19 more set the rule for when to stop. On measured data from six DeepSense 6G sites it needed <strong>5.2 of 64 readings</strong> on average, against 6.3 for the best Bayesian search and 7.1 for the best beam list, at a 10% target for missed beams. The list needs only one round of feedback, so it can still be faster.</p>
       <p><strong>Limits.</strong> All six sites were used earlier in the project, so this is exploratory. The target holds on average when drives are mixed at random. In recorded time order the search kept it at two of six sites, and at four with one new sweep per passing vehicle. In simulated cities with 256 beams it had no clear advantage at 1 dB reading noise.</p>
       <p class="small-note">The sections below describe the earlier stage of the study, on beam lists.</p>
     </div>
   </header>
 
   <section class="section-row" aria-labelledby="beam-question-heading">
-    <h2 class="section-label" id="beam-question-heading">Problem &amp; method</h2>
+    <h3 class="section-label" id="beam-question-heading">Earlier work on beam lists</h3>
     <div class="section-body">
       <p>At a new mmWave base station, a model trained elsewhere ranks 64 directional beams from vehicle GPS position—but antenna orientation, road distance, blockage, and noise floor all change between sites. Instead of trying a fixed 8 beams, we let the list length vary per request so that the miss rate (no listed beam within 1 dB of the strongest measured beam) stays at or below 10%, using only a small budget of full 64-beam sweeps at the new site.</p>
       <p>We use a normalized split conformal rule, <code>k(x) = ⌈q · d(x)⌉</code>: the difficulty shape <code>d(x)</code> is learned on source sites from label-free features (distance to the nearest pilot sweep, tower range, ranker confidence and entropy), while the scale <code>q</code> is calibrated strictly on the new site’s own sweeps so finite-sample validity does not depend on the source sites.</p>
@@ -143,9 +155,9 @@
   </section>
 
   <section class="section-row" aria-labelledby="beam-results-heading">
-    <h2 class="section-label" id="beam-results-heading">Key findings</h2>
+    <h3 class="section-label" id="beam-results-heading">Beam-list evaluation</h3>
     <div class="section-body">
-      <p>All measured splits group scenarios sharing a base station into a single site, use calibrated GPS where available (scenarios 3, 4, 8, 9), and hold out whole driving sequences. Every experiment protocol was written before running.</p>
+      <p>All measured splits group scenarios sharing a base station into a single site, use calibrated GPS where available (scenarios 3, 4, 8, 9), and hold out whole driving sequences. We documented the protocol for each experiment before running it.</p>
       <section class="table-wrap" aria-label="DeepSense 6G conformal beam-list results" tabindex="0">
         <table>
           <caption>Earlier stage, beam lists: selected measured results (10% target miss rate; miss = no beam within 1 dB of best).</caption>
@@ -171,10 +183,10 @@
   </section>
 
   <section class="section-row" aria-labelledby="beam-status-heading">
-    <h2 class="section-label" id="beam-status-heading">Simulation &amp; next steps</h2>
+    <h3 class="section-label" id="beam-status-heading">Simulation &amp; next steps</h3>
     <div class="section-body">
       <p>A separate Sionna RT ray-tracing digital-twin test on OpenStreetMap geometry failed our pre-registered realism gate (0 of 4 test scenarios reached ≥0.60 agreement within ±2 beams; line-of-sight geometry matched 3 reflections on these short routes). Simulation is kept strictly labelled as a stress test and is never pooled with measured DeepSense data.</p>
-      <p><strong>What’s next:</strong> reframing the manuscript around the cross-site breakdown of borrowed cutoffs and conformal calibration of coarse search, tightening evaluation (stronger ranker, SNR-aware metrics, sequence bootstrap), and running a locked one-shot confirmation on a second unseen campaign (DeepSense 32–34 / College Ave). Manuscript in preparation; public code release pending submission.</p>
+      <p>I’m now studying how to set the stopping threshold when the order of vehicle journeys changes the results. Testing the rule at an independent measured site remains an open step.</p>
     </div>
   </section>
 </article>

@@ -10,10 +10,11 @@ export const profile = {
   zenodo: 'https://doi.org/10.5281/zenodo.23922329',
   researchgate: 'https://www.researchgate.net/profile/Saange-Tamang',
   paperTitle: 'Graph Attention and Double DQN for Vehicular Cellular Handover in a Matched Simulation Study',
-  paperStatus: 'Accepted and presented · 19th IOE Graduate Conference, 2026',
+  paperVenue: '19th IOE Graduate Conference, 2026',
+  paperStatus: 'Accepted and presented',
   paperCitationNote: 'Accepted and presented at the 19th IOE Graduate Conference. Proceedings citation pending.',
   beamTitle: 'Power-Aware Conformal Risk Control Under Deployment Shift',
-  beamStatus: 'Ongoing · Manuscript in preparation (target: ICTP 2027)',
+  beamStatus: 'Manuscript in preparation',
   updated: 'December 29, 2026',
   education: [
     { heading: 'Paschimanchal Campus · Institute of Engineering', qualification: 'B.E. in Electronics, Communication and Information Engineering', institutionNote: 'Tribhuvan University · Pokhara, Nepal', period: '2022–2026', result: '79.02%' },
@@ -25,12 +26,43 @@ export const profile = {
     { period: '2019–2021', heading: 'Higher Secondary Education (+2)', institution: 'Kathmandu Model College', result: 'GPA 3.53' },
     { period: '2022–2026', heading: 'B.E. in Electronics, Communication and Information Engineering', institution: 'Paschimanchal Campus · Institute of Engineering · Tribhuvan University', result: '79.02%' }
   ],
+  researchOverview: 'I study how cellular networks make decisions as users move and radio conditions change. My work combines field observations, simulation and machine learning to evaluate handover policies and beam selection at new sites.',
+  interests: [
+    {
+      id: 'ai-native', title: 'AI-Native Wireless Networks',
+      description: 'Machine learning, graph neural networks, and deep reinforcement learning for intelligent radio resource management, traffic steering, and cellular network optimization.',
+      keywords: ['Wireless Communications', 'AI-Native Networks', 'Graph Neural Networks', 'Deep Reinforcement Learning', 'Radio Resource Management']
+    },
+    {
+      id: 'mobility', title: 'Mobility Management and Network Optimization',
+      description: 'Intelligent handover strategies, mobility prediction, interference management, load balancing, and seamless connectivity in heterogeneous cellular networks.',
+      keywords: ['Mobility Management']
+    },
+    {
+      id: 'open-ran', title: 'Open RAN and Programmable Networks',
+      description: 'Data-driven RAN control, intelligent controllers, network automation, and experimental evaluation of learning-based wireless systems.',
+      keywords: ['Open RAN']
+    },
+    {
+      id: 'resilience', title: 'Wireless Network Resilience',
+      description: 'Self-healing networks, fault prediction, adaptive resource allocation, and reliable connectivity in geographically challenging and resource-constrained environments.',
+      keywords: ['Network Resilience']
+    },
+    {
+      id: 'next-generation', title: 'Next-Generation Communication Systems',
+      description: '5G-Advanced and 6G networks, wireless network digital twins, terrestrial–non-terrestrial integration, and energy-efficient communication systems.',
+      keywords: ['Wireless Network Digital Twins', '5G/6G Networks']
+    },
+    {
+      id: 'optical', title: 'Optical and Wireless Communication',
+      description: 'Optical transport networks, fiber-wireless integration, intelligent optical network management, and high-capacity mobile backhaul.',
+      keywords: ['Optical Communications']
+    }
+  ],
   courses: [
     { title: '5G Open RAN Essentials: Architecture & Ecosystem Basics', issuer: 'Coursera', date: 'December 2026', url: 'https://www.coursera.org/account/accomplishments/records/1HWQLJP62L1P', group: 'Wireless and Open RAN' },
     { title: 'Neural Networks and Deep Learning', issuer: 'DeepLearning.AI', date: 'November 2026', url: 'https://www.coursera.org/account/accomplishments/verify/YAOZKS2R1VHY', group: 'Machine learning' },
     { title: 'Advanced Learning Algorithms', issuer: 'DeepLearning.AI & Stanford Online', date: 'September 2026', url: 'https://www.coursera.org/account/accomplishments/verify/3WMVQTJX2BQC', group: 'Machine learning' },
     { title: 'Supervised Machine Learning: Regression and Classification', issuer: 'DeepLearning.AI & Stanford Online', date: 'August 2026', url: 'https://www.coursera.org/account/accomplishments/verify/H85L1YRD0MWM', group: 'Machine learning' },
-    { title: 'Claude Code: Software Engineering with Generative AI Agents', issuer: 'Vanderbilt University', date: 'August 2026', url: 'https://www.coursera.org/account/accomplishments/verify/P4AO5YNOHQLD', group: 'Software engineering' },
-    { title: 'Introduction to subagents', issuer: 'Anthropic Education', date: 'August 2026', url: 'https://verify.skilljar.com/c/3isdp98xhia2', group: 'Software engineering' }
   ]
 };

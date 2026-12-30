@@ -45,7 +45,7 @@ assert(!files.some(f => f.endsWith('Saange_Tamang_Research_CV.pdf')), 'Older CV 
 const home = html.get(join(root, 'index.html'));
 assert(home.includes('Wireless communications') && home.toLowerCase().includes('machine learning'), 'Missing balanced interests');
 assert(home.includes('Electronics, Communication and Information Engineer'), 'Missing engineering identity');
-assert(home.includes('Licensed Engineer') && home.includes('Nepal Engineering Council'), 'Missing professional license');
+assert(home.includes('class="engineer-credential"') && home.includes('<span><a href="https://nec.gov.np/registration/103858?programName=Electronics%2C%20Communication%20%26%20Information%20Engineering">Registered Engineer, Nepal Engineering Council (NEC)</a></span>'), 'Missing professional registration in the introduction');
 assert(home.toLowerCase().includes('wireless communications') && home.includes('mmWave beam selection') && home.toLowerCase().includes('radio access networks'), 'Missing wireless research interests');
 assert(home.toLowerCase().includes('deep learning') && home.toLowerCase().includes('neural networks') && home.toLowerCase().includes('graph neural networks'), 'Missing AI/ML research interests');
 assert(home.includes('class="social-link"') && home.includes('linkedin.com/in/saange-tamang') && home.includes('github.com/Sange-creator'), 'Missing icon-led social links');

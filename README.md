@@ -42,7 +42,7 @@ The site is intended for the root user-site URL. For a repository subpath or a n
 
 - The paper title is taken from the current public manuscript and repository metadata. The author confirmed acceptance for presentation at the 19th IOE Graduate Conference, 2026; proceedings details remain pending.
 - Research figures and the paper come from the [public research repository](https://github.com/Sange-creator/graph-attention-double-dqn-cellular-handover). The map figure retains attribution to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
-- Source Serif 4 and Source Sans 3 are self-hosted through Fontsource. Their font licenses are included in the built font directory.
+- Newsreader and Public Sans are self-hosted through Fontsource. Their font licenses are included in the built font directory.
 - Credentials link directly to issuer verification records. Course completions are presented separately from demonstrated project skills.
 - Education includes the author-provided SEE GPA 3.9 (2018), +2 at Kathmandu Model College (2019–2021), and the verified bachelor’s record. The +2 grade and SEE school are omitted.
 - The portrait is author-provided. Its image content is preserved; web copies are resized/compressed without retaining source metadata.
