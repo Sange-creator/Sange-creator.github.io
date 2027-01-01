@@ -43,7 +43,8 @@ const citation = `@unpublished{tamang2026handover,
   title = {${profile.paperTitle}},
   year = {2026},
   note = {${profile.paperCitationNote}},
-  url = {${profile.url}/assets/documents/handover-study.pdf}
+  doi = {${profile.paperDoi}},
+  url = {https://doi.org/${profile.paperDoi}}
 }
 `;
 // Inline the small stylesheet so the first paint needs no second request.

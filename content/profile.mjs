@@ -8,6 +8,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/saange-tamang/',
   code: 'https://github.com/Sange-creator/graph-attention-double-dqn-cellular-handover',
   paperPage: 'https://www.researchgate.net/publication/418502760_Graph_Attention_and_Double_DQN_for_Vehicular_Cellular_Handover_in_a_Matched_Simulation_Study',
+  paperDoi: '10.5281/zenodo.25870975',
   zenodo: 'https://doi.org/10.5281/zenodo.23922329',
   researchgate: 'https://www.researchgate.net/profile/Saange-Tamang',
   paperTitle: 'Graph Attention and Double DQN for Vehicular Cellular Handover in a Matched Simulation Study',
