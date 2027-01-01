@@ -22,7 +22,7 @@
     <p class="authors"><strong>{{ profile.name }}</strong> and Sulav Kandel<br><span class="small-note">Paschimanchal Campus, Institute of Engineering, Tribhuvan University</span></p>
     <p class="paper-byline"><cite>{{ profile.paperVenue }}</cite><br><small>{{ profile.paperStatus }}. Proceedings citation pending.</small></p>
     <div class="inline-links">
-      <a href="/assets/documents/handover-study.pdf">Read paper <span class="small-note">(PDF)</span></a>
+      <a href="/assets/documents/handover-study.pdf?v=20270101">Read paper <span class="small-note">(PDF)</span></a>
       <a href="{{ profile.code }}">Research code</a>
       <a href="{{ profile.zenodo }}">Zenodo</a>
       <a href="/assets/documents/handover-study.bib" download>Download citation</a>
@@ -62,7 +62,7 @@
       <p>We represented 46 cells as a proximity graph, with 15 features per cell describing simulated signal, load, mobility, and recent connection history. A graph-attention encoder and dueling Double-DQN model selected among feasible serving-cell actions.</p>
       <p>Three frozen trained policies were evaluated against the same configured A3-style controller. Within each comparison, the external route, radio, and traffic conditions were matched.</p>
       <figure class="figure" id="study-layout">
-        <a href="/assets/images/cell-layout.webp" aria-label="Open the full-size study layout figure"><img src="/assets/images/cell-layout.webp" width="{{ sizes['cell-layout'].width }}" height="{{ sizes['cell-layout'].height }}" alt="Two panels show the 46 study locations and 96 proximity links. Node colors indicate neighbor counts, not radio quality." loading="lazy"></a>
+        <a href="/assets/images/cell-layout.webp" aria-label="Open the full-size study layout figure"><img src="/assets/images/cell-layout-800.webp" srcset="/assets/images/cell-layout-800.webp 800w, /assets/images/cell-layout.webp 1400w" sizes="(max-width: 877px) 90vw, 790px" width="{{ sizes['cell-layout'].width }}" height="{{ sizes['cell-layout'].height }}" alt="Two panels show the 46 study locations and 96 proximity links. Node colors indicate neighbor counts, not radio quality." loading="lazy"></a>
         <figcaption>The study’s site-as-cell layout and candidate-neighbor graph. Links connect locations within 1.5 km; these are proximity links rather than a verified operator neighbor list.<span class="attribution">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Figure from the manuscript.</span></figcaption>
       </figure>
     </div>
@@ -74,7 +74,7 @@
       <p>The main evaluation covered <strong>639 reserved Kathmandu-area cases</strong> and <strong>540 Pokhara route–layout–condition groups</strong>. The transfer groups combine 60 routes, three synthetic cell layouts, and three condition pairs.</p>
       <p>We assessed aggregate throughput, handovers, ping-pongs, weak-service time, and short completed cell stays. Paired 95% cluster-bootstrap intervals used 2,000 resamples, grouping by origin–destination pair or route.</p>
       <figure class="figure">
-        <a href="/assets/images/evaluation-protocol.webp" aria-label="Open the full-size evaluation protocol"><img src="/assets/images/evaluation-protocol.webp" width="{{ sizes['evaluation-protocol'].width }}" height="{{ sizes['evaluation-protocol'].height }}" alt="Protocol diagram describing the training, development, reserved-route and Pokhara transfer sets, including overlap disclosures." loading="lazy"></a>
+        <a href="/assets/images/evaluation-protocol.webp" aria-label="Open the full-size evaluation protocol"><img src="/assets/images/evaluation-protocol-800.webp" srcset="/assets/images/evaluation-protocol-800.webp 800w, /assets/images/evaluation-protocol.webp 1400w" sizes="(max-width: 877px) 90vw, 790px" width="{{ sizes['evaluation-protocol'].width }}" height="{{ sizes['evaluation-protocol'].height }}" alt="Protocol diagram describing the training, development, reserved-route and Pokhara transfer sets, including overlap disclosures." loading="lazy"></a>
         <figcaption>Data partitions and transfer design from the paper. Reserved route IDs do not imply geographically disjoint roads.</figcaption>
       </figure>
     </div>
@@ -95,7 +95,7 @@
       </section>
       <p>All three policies delivered higher aggregate throughput and fewer handovers in these simulations. They also had fewer ping-pongs and less weak-service time. However, the proportion of short completed stays increased for all three policies on the reserved routes; transfer results varied by policy.</p>
       <figure class="figure">
-        <a href="/assets/documents/paired-primary-outcomes.pdf" aria-label="Open the original paired-outcomes figure PDF"><img src="/assets/images/paired-outcomes.webp" width="{{ sizes['paired-outcomes'].width }}" height="{{ sizes['paired-outcomes'].height }}" alt="Paired throughput, handover and ping-pong differences for training seeds 17, 27 and 37, with 95 percent cluster-bootstrap intervals, across same-area and Pokhara tests." loading="lazy"></a>
+        <a href="/assets/documents/paired-primary-outcomes.pdf" aria-label="Open the original paired-outcomes figure PDF"><img src="/assets/images/paired-outcomes-800.webp" srcset="/assets/images/paired-outcomes-800.webp 800w, /assets/images/paired-outcomes.webp 1400w" sizes="(max-width: 877px) 90vw, 790px" width="{{ sizes['paired-outcomes'].width }}" height="{{ sizes['paired-outcomes'].height }}" alt="Paired throughput, handover and ping-pong differences for training seeds 17, 27 and 37, with 95 percent cluster-bootstrap intervals, across same-area and Pokhara tests." loading="lazy"></a>
         <figcaption>Paired differences from A3, with 95% cluster-bootstrap intervals. The intervals describe the sampled scenarios and frozen policies; they do not account for all variation from retraining or testing other cities.</figcaption>
       </figure>
     </div>

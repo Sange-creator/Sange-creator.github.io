@@ -11,13 +11,22 @@ await mkdir(dist, { recursive: true });
 await cp(join(root, 'site'), dist, { recursive: true });
 const imageDir = join(dist, 'assets/images');
 const sizes = {};
+// Flat figures and text pages are usually smaller near-lossless; maps are smaller lossy. Keep the smaller one.
+async function encode(path, width) {
+  const image = sharp(path).resize({ width, withoutEnlargement: true });
+  const options = [{ quality: 80, effort: 6 }, { nearLossless: true, quality: 40, effort: 6 }];
+  const results = await Promise.all(options.map(o => image.clone().webp(o).toBuffer({ resolveWithObject: true })));
+  return results[0].data.length <= results[1].data.length ? results[0] : results[1];
+}
 for (const file of await readdir(imageDir)) {
   if (!file.endsWith('.png')) continue;
   const name = file.slice(0, -4);
-  const { data, info } = await sharp(join(imageDir, file))
-    .resize({ width: 1800, withoutEnlargement: true }).webp({ quality: 88 }).toBuffer({ resolveWithObject: true });
+  // Large copy for retina screens and click-through; 800px copy for everyone else.
+  const large = name === 'saange-tamang' ? 344 : 1400;
+  const { data, info } = await encode(join(imageDir, file), large);
   await writeFile(join(imageDir, name + '.webp'), data);
   sizes[name] = { width: info.width, height: info.height };
+  if (large > 800) await writeFile(join(imageDir, name + '-800.webp'), (await encode(join(imageDir, file), 800)).data);
   await rm(join(imageDir, file));
 }
 const fontDir = join(dist, 'assets/fonts');
@@ -37,6 +46,9 @@ const citation = `@unpublished{tamang2026handover,
   url = {${profile.url}/assets/documents/handover-study.pdf}
 }
 `;
+// Inline the small stylesheet so the first paint needs no second request.
+const css = (await readFile(join(root, 'site/assets/style.css'), 'utf8')).trim();
+await rm(join(dist, 'assets/style.css'));
 const pages = [
   { template: 'home.njk', file: 'index.html', path: '/', title: 'Saange Tamang | Wireless Communications & AI/ML', nav: 'home', description: 'Saange Tamang, an engineering graduate from Nepal researching reliable decisions in wireless systems: cellular handover, load balancing and measurement-efficient mmWave beam selection.' },
   { template: 'research.njk', file: 'research/index.html', path: '/research/', title: 'Research | Saange Tamang', nav: 'research', description: 'Graph attention and Double DQN for cellular handover, plus ongoing research on power-aware conformal risk control for mmWave beam prediction under deployment shift.' },
@@ -47,7 +59,7 @@ const pages = [
 for (const page of pages) {
   const target = join(dist, page.file);
   await mkdir(resolve(target, '..'), { recursive: true });
-  await writeFile(target, env.render(page.template, { profile, page, sizes, citation }));
+  await writeFile(target, env.render(page.template, { profile, page, sizes, citation, css }));
 }
 await writeFile(join(dist, '.nojekyll'), '');
 await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + profile.url + '/sitemap.xml\n');
